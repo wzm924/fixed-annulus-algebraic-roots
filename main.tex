@@ -1,0 +1,1786 @@
+\documentclass[11pt,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathrsfs,txfonts}
+\usepackage{indentfirst,enumitem,booktabs}
+\usepackage[a4paper,textwidth=15cm,textheight=24.129cm,centering,headheight=15pt]{geometry}
+\usepackage{xcolor}
+\usepackage[unicode,hyperfootnotes=false,colorlinks,linkcolor=blue,citecolor=blue,urlcolor=blue,linktoc=all]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={Prescribed fixed-annulus exponents for complex roots of one irreducible polynomial},pdfauthor={Ziming Wang}}
+\setcounter{tocdepth}{2}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\raggedbottom
+\pagestyle{myheadings}
+\markboth{\normalfont\footnotesize\scshape Ziming Wang}{\normalfont\footnotesize\scshape Prescribed fixed-annulus exponents}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\setlist[enumerate,1]{label=\textup{(\roman*)},ref=\textup{(\roman*)}}
+\setlist[enumerate,2]{label=\textup{(\alph*)},ref=\textup{(\alph*)}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\supp}{supp}
+\setlength{\emergencystretch}{1.4em}
+\newcommand{\FA}{\mathrm{FA}}
+\newcommand{\HHol}{\mathcal H}
+\newcommand{\disk}{\mathbb D}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\Imag}{\operatorname{Im}}
+\newcommand{\ord}{\operatorname{ord}}
+\title{\bfseries\Large Prescribed fixed-annulus exponents for complex roots of one irreducible polynomial}
+\author{Ziming Wang\thanks{E-mail: \texttt{Zimingwang@bupt.edu.cn}.}}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-0.8cm}
+\begingroup
+\renewcommand{\thefootnote}{}
+\footnotetext{\hspace{-0.35cm}2020 \textit{Mathematics Subject Classification}.
+Primary 42B15. Secondary 42B20, 42B37, 14E22.\endgraf
+\textit{Key words and phrases.} Fourier multipliers, algebraic roots, ramification, cone multipliers.}
+\endgroup
+\begin{center}
+\begin{minipage}{13cm}
+\small\textbf{Abstract.}\quad We prescribe the exact range of fixed-annulus spacetime estimates for several
+root selections of one irreducible homogeneous polynomial. The selections are holomorphic on
+polyhedral chambers and agree outside one cone. Allowing the dimension to vary, we realize
+any finite list of rational upper endpoints above two, with ramification index two throughout
+the list. In three complex variables we realize every rational upper endpoint above four
+and determine the least temporal degree for prescribed cycles on one branch component.
+We also construct a selection whose traces from inside the cone are analytic on all open
+faces, although the estimate fails at a finite endpoint. Parallel restrictions detect the
+singularity after the boundary values cancel.
+\end{minipage}
+\end{center}
+\tableofcontents
+\section{Introduction}\label{sec:intro}
+\subsection{Background and motivation}
+
+Consider the quartic equation
+\begin{equation}\label{eq:quartic}
+ \tau^4-\zeta_1\tau^3+\frac{27}{256}\zeta_1^4-\zeta_0\zeta_2\zeta_1^2=0,
+ \quad \zeta\in\C^3.
+\end{equation}
+Along the quadric $\zeta_0\zeta_2=(27/256)\zeta_1^2$ it has a simple root and a triple
+root at a general point. One can select a root whose propagator is bounded on every
+$L^p$, $2\le p<\infty$, on a fixed frequency annulus, uniformly for complex time in the
+unit disk. Changing the selection in a single polyhedral cone gives the exact range
+$2\le p<12$, even if we average in time. Both selections have only flat cuts and both
+satisfy $|\Phi(\zeta)|\lesssim|\zeta|$. In this example the loss at $p=12$ comes from
+the behavior of a continuous branch as it approaches a face of the cone.
+
+To formulate the problem, let $P\in\C[\tau,\zeta]$ be homogeneous in $(\tau,\zeta)$
+with $\deg_\tau P>0$, $\zeta\in\C^n$ and $n\ge2$. A \emph{selection} is a semialgebraic function
+$\Phi$ on a full measure semialgebraic cone in $\C^n\setminus\{0\}$ such that
+$$
+ P(\Phi(\zeta),\zeta)=0,\quad
+ \Phi(\lambda\zeta)=\lambda\Phi(\zeta)\quad(\lambda>0).
+$$
+We identify selections that agree almost everywhere. We write $\HHol$ for the condition
+that there is a finite arrangement of real hyperplanes through zero on each open chamber
+of which $\Phi$ agrees almost everywhere with a holomorphic root. Set
+$\disk=\{t\in\C:|t|<1\}$ and $\mathcal A=\{\zeta:1/2<|\zeta|<2\}$. For
+$b\in C^\infty_c(\mathcal A)$ define
+$$
+ T^\Phi_{N,b} f(t,x)=
+ \mathcal F^{-1}\left[
+ b(\zeta/N)e^{-i\Real(t\Phi(\zeta))}\widehat f(\zeta)\right](x).
+$$
+The Fourier transform uses the real bilinear pairing $\Real(x\cdot\zeta)$.
+
+For $2\le p<\infty$ let $\FA_p(\Phi)$ mean that, for every such $b$,
+\begin{equation}\label{eq:fixed}
+ \|T^\Phi_{2,b}f\|_{L^p(\disk\times\C^n)}
+ \le C_{p,b,\Phi}\|f\|_{L^p(\C^n)}\quad(f\in\mathcal S(\C^n)).
+\end{equation}
+Fix a nonnegative radial $b_*\in C^\infty_c(\mathcal A)$ equal to one on
+$3/4\le|\zeta|\le5/4$. We use $\FA_p^*(\Phi)$ for \eqref{eq:fixed} with this one cutoff,
+and $\FA_{\mathrm{all}}(\Phi)$ for $\FA_p(\Phi)$ at all finite $p\ge2$.
+
+In two complex spatial variables, Deng, Li and Liu \cite[Theorem~1.4]{DLL} characterize
+the selections satisfying $\FA_4^*$ by the two conditions $\HHol$ and
+$\operatorname*{ess\,sup}_{\zeta\ne0}|\Phi(\zeta)|/|\zeta|<\infty$.
+They also show that these conditions give the estimates for every finite $p\ge2$ at all
+scales $N\ge2$, with loss $N^{(1-4/p)_++\epsilon}$ for every $\epsilon>0$.
+Their example of two square roots of $\zeta_1\zeta_2$ illustrates how a curved jump can
+destroy the fixed-scale estimate. We ask which ranges of $p$ can occur in higher
+dimensions if we keep both conditions and even fix the polynomial. All our results
+concern the single scale in \eqref{eq:fixed}. Failure there rules out an estimate
+uniform over all scales with any prescribed power loss. Our upper bounds concern
+bounded frequencies only.
+
+The distinction between two and three variables can already be seen in the geometry of
+a homogeneous branch locus. In $\C^2$ every algebraic hypersurface through zero defined
+by a homogeneous polynomial is a union of lines. In $\C^3$ a branch component can have
+a curved real section, as in \eqref{eq:quartic}. A fractional power of a defining
+function then leads to a real cone multiplier. In the first version of their paper,
+Deng, Li and Liu \cite[p.~26]{DLLfirst} deduce fixed-annulus bounds at all finite
+$p\ge2$ for a one-sided power of order $\beta>0$ at a real analytic interface of
+curvature rank at most $2\beta$. Here the exponent of the first nonintegral
+term can vary among sheets of the same cover. We will also need to detect failure
+at a single finite endpoint, including when the leading terms cancel on a face. To treat more general sections we use
+the decoupling theorem of Bourgain and Demeter \cite{BD} for nonzero Gaussian curvature.
+Guo and Oh \cite{GO} proved sharp decoupling inequalities for cones with nondegenerate
+sections. We give a local argument for graphs of constant Hessian rank, allowing the
+null spaces to vary. On the ordinary cone in $\R^3$, the wave estimate of Guth, Wang
+and Zhang \cite{GWZ} gives the range of small powers needed below.
+
+\subsection{Main results}
+
+For monic irreducible $P$, the \emph{temporal degree} $D$ is $\deg_\tau P$. We use
+the normalization of the base $\C^n$ in the field $\C(\zeta)[\tau]/(P)$.
+By a branch component we mean a hypersurface component of the branch locus of this
+finite map. At a general point of such a component a small transverse loop permutes
+the $D$ roots. Each point in the normalized fiber gives one cycle, whose length is
+the ramification index. We recall the local coordinates in Section~\ref{sec:count}.
+In particular, two roots taking the same value need not belong to the same cycle.
+
+\begin{theorem}\label{thm:list}
+In each construction below there is a single homogeneous polynomial $P$ over
+$\mathbb Q$, monic in $\tau$ and irreducible over $\C$, with selections
+$\Phi_0,\Phi_1,\ldots,\Phi_J$ satisfying $\HHol$ and $|\Phi_j(\zeta)|\lesssim|\zeta|$.
+The reference selection $\Phi_0$ satisfies $\FA_{\mathrm{all}}$. All the selections
+agree outside one open polyhedral cone, and for $1\le j\le J$ we have
+\begin{equation}\label{eq:range}
+ \FA_p^*(\Phi_j)\ \Longleftrightarrow\
+ \FA_p(\Phi_j)\ \Longleftrightarrow\ p<P_j
+ \quad(2\le p<\infty).
+\end{equation}
+The branches chosen inside the cone correspond to distinct points over a general
+point of one nonlinear irreducible branch component.
+\begin{enumerate}
+\item Any nonempty finite list $P_j\in(\mathbb Q\cap(2,\infty))\cup\{\infty\}$
+is possible if $n$ and $D$ may vary. Every marked cycle can have length two.
+\item In $\C^3$, prescribe integers $e_j\ge2$ and $1\le b_j\le e_j/2$.
+The cycle lengths can be taken to be $e_j$, with first nonintegral exponents
+$b_j/e_j$, and
+$$
+ D=1+\sum_{j=1}^J e_j,\quad
+ P_j=\begin{cases}
+ 4e_j/(e_j-2b_j),&2b_j<e_j,\\
+ \infty,&2b_j=e_j .
+ \end{cases}
+$$
+This degree is minimal among monic irreducible equations with those cycles at
+distinct points over the same nonlinear component and with at least one selection
+satisfying $\HHol$.
+\end{enumerate}
+In both cases the upper estimates hold uniformly at each $t\in\disk$.
+\end{theorem}
+
+Part (ii) permits any finite list of rational endpoints above four and infinity, even
+with a common cycle length. For the list $6,12,\infty$ we give models of degrees
+$19$ and $12$. The former is minimal for three cycles of length six. The latter has
+cycles of lengths $6,3,2$ and is minimal under the weaker conditions specified in
+Section~\ref{sec:models}.
+
+\begin{corollary}\label{cor:odd}
+For every odd $m\ge3$ and every $n\ge3$ there is an equation as in
+Theorem~\ref{thm:list} of degree $m+1$ realizing the single endpoint $4m$.
+For $m=3$ one may use \eqref{eq:quartic}. Consequently no finite list of test
+exponents independent of the degree implies $\FA_{\mathrm{all}}$ in any fixed
+dimension $n\ge3$, even under $\HHol$.
+\end{corollary}
+
+We also obtain the least sufficient test exponent for a degree-bounded class of
+selections with a single visible fractional power on each singular patch
+(Proposition~\ref{prop:test}). The following example explains why the restriction
+on the patches matters.
+
+\begin{theorem}\label{thm:cancel}
+Let $m\ge2$ and $1\le\ell\le m/2$ be integers. In $\C^4$ there is a monic homogeneous
+polynomial of temporal degree $(m+1)^2$, irreducible over $\C$, with two selections
+$\Psi_0,\Psi$ satisfying $\HHol$ and bounded in modulus by $C|\zeta|$.
+They agree off an open polyhedral cone $\mathcal C$, and $\FA_{\mathrm{all}}(\Psi_0)$
+holds. The trace of $\Psi$ from inside $\mathcal C$ is real analytic on the relative
+interior of every nonzero proper face of $\overline{\mathcal C}$. It is identically
+zero on the face containing the curved singular set. Nevertheless
+$$
+ \FA_p^*(\Psi)\ \Longleftrightarrow\ \FA_p(\Psi)\
+ \Longleftrightarrow\ \frac{\ell}{m}>\frac12-\frac2p .
+$$
+The upper estimates hold uniformly in $t\in\disk$.
+\end{theorem}
+
+Here the two terms of a difference have the same boundary value. Moving a distance
+$\delta$ into the cone and magnifying a strip of width $\delta$ separates their
+profiles. At equality, a single strip only gives a lower bound of constant size.
+We use parallel restrictions of one multiplier to compare arbitrarily many strips.
+
+\subsection{Organization}
+
+Section~\ref{sec:trace} reduces a local estimate near a regular branch to a real
+multiplier problem. Section~\ref{sec:layers} proves the thin layer estimates and
+derives the numerical criteria. Section~\ref{sec:covers} constructs the covers
+and the common reference selection. We prove Theorem~\ref{thm:list} and
+Corollary~\ref{cor:odd} in Section~\ref{sec:realize}. Section~\ref{sec:cancel}
+contains the proof of Theorem~\ref{thm:cancel}.
+
+\subsection{Notation}
+
+We use the following conventions.
+\begin{itemize}
+\item Complex spaces carry real Lebesgue measure, denoted by $dA$ in the complex
+time plane. In real coordinates $\widehat f(\xi)=\int e^{-iX\cdot\xi}f(X)\,dX$,
+and the inverse transform in dimension $d$ has factor $(2\pi)^{-d}$. The complex
+pairing amounts to a reflection in the imaginary coordinates.
+\item We write $p'=p/(p-1)$ and use $M_p$ for the space of $L^p$ Fourier multipliers.
+Unless otherwise specified, $2\le p<\infty$. The notation $v_+$ means $\max(v,0)$,
+with $v_+^0=\one_{\{v>0\}}$.
+\item We write $A\lesssim B$ for $A\le CB$ and $A\sim B$ for the two opposite
+inequalities. Constants may depend on the dimension, $p$, the equation and selection,
+the fixed patches and cutoffs, and any indicated loss parameter. They are independent
+of the small scales and of the number and positions of parallel slices.
+\end{itemize}
+
+\section{Restriction and the trace of a branch}\label{sec:trace}
+
+\subsection{Localization and parallel restrictions}
+
+We call a symbol a local $M_p$ multiplier at a point if its product with some smooth
+compactly supported cutoff equal to one near the point belongs to $M_p$. The local
+spacetime estimate has the analogous meaning with the operator norm from $L^p_X$ to
+$L^p_{t,X}$ on $\disk$. We extend symbols on open chambers by zero before testing.
+If $a$ is supported in a fixed compact set in $\R^d$ and $2L>d$, integration by parts
+and Young's inequality give
+\begin{equation}\label{eq:smooth}
+ |\check a(X)|\lesssim(1+|X|^2)^{-L}\|a\|_{C^{2L}},\quad
+ \|a\|_{M_p}\le\|\check a\|_1 .
+\end{equation}
+Thus we can shrink cutoffs and combine local bounds by smooth partitions of unity.
+Invertible real affine transformations of frequency preserve the norm by change of
+variables and modulation. A symbol can be lifted to a larger space by adding
+independent variables, by Fubini. In particular, the one-dimensional Hilbert transform
+gives bounded projections onto half-spaces, and products give the same conclusion for
+polyhedral chambers. Such a projection on the input isolates one chamber of a
+spacetime multiplier.
+
+The space $M_p$ is an algebra under multiplication. Complex conjugation preserves its
+norm by conjugation and reflection in physical space. Thus if $\one_C\Phi$ is locally
+in $M_p$, the power series for the exponential applied to a localized symbol and its
+conjugate gives uniform local $M_p$ bounds for $\one_C e^{-i\Real(t\Phi)}$, $|t|\le1$.
+One first cuts off $\one_C\Phi$, exponentiates, and then multiplies by $\one_C$ and a
+smaller cutoff. Subtracting the constant term gives a bound $O(|t|)$ for the localized
+difference.
+
+The following restriction argument is a version of de Leeuw's principle
+\cite{deLeeuw}. We include the simultaneous estimate since the distinction
+between a single restriction and a family of restrictions is essential at
+the endpoint in Theorem~\ref{thm:cancel}.
+
+\begin{lemma}\label{lem:slices}
+Let $M(\xi,\nu,t)$ be bounded and satisfy a spacetime estimate with constant $A$.
+If $\nu\mapsto M(\xi,\nu,t)$ is continuous at $\nu_0$ for almost every $(\xi,t)$,
+then $M(\xi,\nu_0,t)$ satisfies the restricted estimate with the same constant.
+The conclusion persists under almost everywhere limits of uniformly bounded symbols
+with a common estimate.
+
+If instead $M(\xi,\nu)$ belongs to $M_p$, let $\chi\in C_c^\infty$ be a fixed tangential
+cutoff. Suppose the same continuity holds at each of $\nu_1,\ldots,\nu_J$ for almost
+every $\xi$ in $\supp\chi$. Write $m_j(\xi)=\chi(\xi)M(\xi,\nu_j)$ and
+$K_j=\mathcal F^{-1}m_j$. Then
+\begin{equation}\label{eq:parallel}
+ \left\|\left(\sum_{j=1}^J|m_j(D)f_j|^2\right)^{1/2}\right\|_p
+ \lesssim_{p,\chi}\|M\|_{M_p}
+ \left\|\left(\sum_{j=1}^J|f_j|^2\right)^{1/2}\right\|_p
+\end{equation}
+and
+\begin{equation}\label{eq:squarekernel}
+ \left\|\left(\sum_{j=1}^J|K_j|^2\right)^{1/2}\right\|_{p'}
+ \lesssim_{p,\chi}\|M\|_{M_p} J^{1/2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $b=\dim\nu$ and choose $0\ne\psi\in\mathcal S(\R^b)$. Test the spacetime
+estimate on
+$$
+ f(X)e^{i\nu_0\cdot Y}R^{-b/p}\psi(Y/R),
+ \quad f\in\mathcal S .
+$$
+After setting $Y=RZ$ and removing the modulation and the normalization, the multiplier
+in the Fourier integral becomes $M(\xi,\nu_0+\omega/R,t)$. The factors from the
+normalization and the Jacobian cancel in the norm. The integrable majorant
+$\|M\|_\infty|\widehat f(\xi)\widehat\psi(\omega)|$ gives the pointwise limit for
+almost every $t$. This is the restricted output times $\psi(Z)$. Fatou's lemma and
+division by $\|\psi\|_p$ prove the first assertion. Dominated convergence in the
+Fourier integral followed by Fatou also proves the assertion about limits.
+An arbitrary affine injection can first be completed to an invertible affine map.
+
+For the second assertion multiply $M$ by $\chi$ and sum the preceding test inputs,
+using $(f_j,\nu_j)$ and independent random signs. Take the $p$th moment and use
+Khintchine's inequality on both sides. In the resulting square functions each
+modulation can be removed separately. For fixed finite $J$ take the limit as above,
+which gives \eqref{eq:parallel} with a constant independent of $J$.
+By $L^p(\ell^2)$ duality the conjugate symbols satisfy the corresponding estimate
+on $L^{p'}(\ell^2)$. Use in every entry the same Schwartz function whose Fourier
+transform is one on $\supp\chi$. The resulting functions are $\overline{K_j(-X)}$,
+giving \eqref{eq:squarekernel}.
+\end{proof}
+
+In particular, a compactly supported $M_p$ symbol has inverse transform in $L^{p'}$,
+as one sees directly by the last dual test. We only restrict at interior continuity
+points. Boundary restrictions below are limits from within the chamber.
+
+\subsection{A strict necessary inequality}
+
+We give a version of the kernel test which also applies when the restricted symbol
+changes with the scale. For $r\ge1$ set
+$$
+ d_r(p)=\frac r2-\frac{r+1}{p}.
+$$
+
+\begin{lemma}\label{lem:profile}
+Let $H$ be smooth on a neighborhood of a compact patch in $\R^r$, and suppose
+$H''$ is invertible there. Let $m_\delta(x,\sigma)$ be bounded symbols supported
+in a common compact set, for a sequence $\delta\downarrow0$. For $\beta\ge0$ suppose
+that, for $x$ near an interior point $x_*$,
+\begin{equation}\label{eq:profile}
+ \delta^{-\beta}m_\delta(x,H(x)+\delta u)\longrightarrow F(x,u),
+ \quad
+ |\delta^{-\beta}m_\delta(x,H(x)+\delta u)|\lesssim(1+|u|)^B .
+\end{equation}
+The limit may be taken almost everywhere, provided $F(x,u)$ is continuous in $x$
+for almost every $u$, with the indicated bound also at $x_*$. Suppose that
+$F(x_*,\cdot)$ is not a polynomial as a distribution. There are $0<a<b$ such that
+for $K_\delta=\check m_\delta$ and $A_\delta=\{(X,S):a/\delta\le|S|\le b/\delta\}$
+we have
+\begin{equation}\label{eq:lower}
+ \|K_\delta\|_{L^{p'}(A_\delta)}\gtrsim\delta^{\beta-d_r(p)}
+\end{equation}
+for all sufficiently small $\delta$. If the $m_\delta$ are all the same $M_p$
+symbol, or are parallel restrictions as in Lemma~\ref{lem:slices} of a single $M_p$
+symbol with a common cutoff, then $\beta>d_r(p)$.
+\end{lemma}
+
+\begin{proof}
+If the Fourier transform of $F(x_*,\cdot)$ were supported at zero, it would be a
+finite linear combination of derivatives of the Dirac mass. Its inverse transform
+would be a polynomial. Thus some $g\in\mathcal S(\R)$ with $\widehat g$ supported
+in $a\le|S|\le b$ has $\int F(x_*,u)g(u)\,du\ne0$. By dominated convergence this
+pairing is continuous in $x$ at $x_*$. Choose a nonnegative smooth bump $\gamma$
+with small support there so that its average against $\gamma$ is still nonzero.
+For
+$$
+ \varphi_\delta(x,\sigma)=\delta^{-1}\gamma(x)
+ g((\sigma-H(x))/\delta)
+$$
+the substitution $\sigma=H(x)+\delta u$ in the pairing and the majorant
+$C|\gamma(x)|(1+|u|)^B|g(u)|$ give
+$|\int m_\delta\varphi_\delta|\gtrsim\delta^\beta$.
+
+The Fourier transform
+$$
+ \widehat{\varphi_\delta}(X,S)=\widehat g(\delta S)
+ \int e^{-i(X\cdot x+S H(x))}\gamma(x)\,dx
+$$
+is supported in $A_\delta$. Shrink the patch so that $\nabla H$ is one-to-one on a
+slightly larger patch and the least singular value of $H''$ has a positive lower
+bound. For $-X/S$ near $\nabla H(\supp\gamma)$ the critical point is unique and stays
+in a compact subset of this larger patch. The nondegenerate stationary phase bound
+\cite[Theorem~7.7.5]{Hormander} is $O(|S|^{-r/2})$, uniformly since the inverse Hessians and the required derivatives
+are bounded. Outside this parameter set the gradient of the normalized phase has a
+positive lower bound and repeated integration by parts gives the same bound.
+Consequently $\|\widehat{\varphi_\delta}\|_\infty\lesssim\delta^{r/2}$.
+Plancherel gives $\|\widehat{\varphi_\delta}\|_2\lesssim\delta^{-1/2}$.
+Interpolating the two norms yields
+$\|\widehat{\varphi_\delta}\|_p\lesssim\delta^{d_r(p)}$. The identity
+$\int m_\delta\varphi_\delta=\int K_\delta\widehat{\varphi_\delta}$ and
+H\"older's inequality give \eqref{eq:lower}.
+
+For a fixed symbol the $L^{p'}$ norm of its kernel on $A_\delta$ tends to zero.
+For parallel restrictions \eqref{eq:squarekernel} with $J=1$ rules out
+$\beta<d_r(p)$. At equality choose a subsequence with successive scales in ratio
+less than $a/b$, making the sets $A_{\delta_j}$ disjoint. Keeping just the $j$th
+term on $A_{\delta_j}$ gives
+$$
+ cJ^{1/p'}\le
+ \left\|\left(\sum_{j=1}^J|K_{\delta_j}|^2\right)^{1/2}\right\|_{p'}
+ \lesssim J^{1/2}.
+$$
+Since $d_r(2)<0$ and $\beta\ge0$, equality entails $p>2$. Letting $J$ tend to
+infinity gives a contradiction.
+\end{proof}
+
+For example, write $w=\sigma-H(x)$. A local $M_p$ symbol which, after subtraction
+of a smooth term, has the form
+$$
+ A_+(x)w_+^\beta+A_-(x)(-w)_+^\beta+O(|w|^{\beta+\eta}),\quad \eta>0,
+$$
+with continuous coefficients and a locally uniform remainder, must satisfy
+$\beta>d_r(p)$ whenever the leading expression at the center is nonpolynomial.
+Indeed, after localization it satisfies \eqref{eq:profile} with this leading
+expression evaluated at $u$. If $H$ has more variables and Hessian rank $r$ at
+the center, one may rotate coordinates, retain an invertible $r$ by $r$ principal
+block, and fix the remaining frequencies. For the symbols used here this restriction
+is legitimate because they are continuous off the graph, whose section has measure
+zero in the retained variables.
+
+\subsection{The local equivalence}
+
+Use real affine frequency coordinates $(x,\sigma,v)\in\R^k\times\R\times\R^b$.
+Near $(x_*,H(x_*),0)$ let the chamber be given by $v\in\Gamma$, where $\Gamma$
+is an open convex polyhedral cone admitting a linear functional $\eta(v)\sim |v|$
+on $\Gamma$. Suppose $H$ is real analytic. Write $w=\sigma-H(x)$ and let
+\begin{equation}\label{eq:defining}
+ \Delta=w+a(x,\sigma,v)\cdot v+i b_1(x,\sigma,v)\cdot v,
+ \quad b_1(x,\sigma,v)\cdot v\ge c|v|\quad(v\in\Gamma),
+\end{equation}
+with $a,b_1$ real-valued and real analytic. Then $|\Delta|\sim |w|+|v|$, since
+$|v|\lesssim|\Delta|$ and $|w|\le|\Delta|+C|v|$. If the original defining function
+on $v=0$ equals $w$ times a nonvanishing analytic factor, we divide it out first
+and check \eqref{eq:defining} for the resulting function.
+
+With powers taken in the upper half-plane, suppose
+\begin{equation}\label{eq:puiseux}
+ \Phi=A+\sum_{j\ge j_0} A_j\Delta^{j/e},\quad
+ \beta=j_0/e>0,\quad e\nmid j_0 .
+\end{equation}
+Here $e\ge2$ and $j_0$ are integers, $A$ is analytic, and $\sum A_j(x,\sigma,v)Z^j$
+converges normally to a holomorphic function in a common neighborhood of the
+complexified center and $Z=0$. Assume $A_{j_0}(x_*,H(x_*),0)\ne0$. We absorb
+integral powers into $A$. The lower half-plane version follows by conjugation
+and reflection of the time variable.
+
+\begin{theorem}\label{thm:trace}
+Under \eqref{eq:defining} and \eqref{eq:puiseux} the following local conditions are
+equivalent for each $p$.
+\begin{enumerate}
+\item The symbol $\one_\Gamma e^{-i\Real(t\Phi)}$ satisfies the spacetime estimate.
+\item The boundary value $u_\beta(w)=(w+i0)^\beta$ belongs to $M_p$ locally in
+$(x,\sigma)$.
+\item Both $w_+^\beta$ and $(-w)_+^\beta$ belong to $M_p$ locally in $(x,\sigma)$.
+\end{enumerate}
+These conditions imply a local $M_p$ bound for $\one_\Gamma\Phi$ and uniform
+local $M_p$ bounds for the symbols in (i).
+\end{theorem}
+
+The equality $u_\beta(w)=w_+^\beta+e^{i\pi\beta}(-w)_+^\beta$ and its conjugate
+give a system of determinant $-2i\sin(\pi\beta)\ne0$. This proves the equivalence
+of (ii) and (iii). We prove the remaining implications in three steps.
+
+\subsection{Time averages and removal of the analytic part}
+
+Assume (i). Restrict to $v=\delta v_0$ with $v_0\in\Gamma$ and let
+$\delta\downarrow0$, using Lemma~\ref{lem:slices} on a smaller fixed patch.
+The boundary values in \eqref{eq:puiseux} exist by normal convergence.
+Multiplication on the output at time $t$ by the Fourier multiplier with symbol
+$e^{i\Real(tA(x,\sigma,0))}$ times a local cutoff costs a bounded factor by
+\eqref{eq:smooth}. The resulting phase is
+$$
+ \Psi(x,\sigma)=\sum_{j\ge j_0} A_j(x,\sigma,0)u_{j/e}(w).
+$$
+For every integer $J\ge1$ there exists a complex-valued
+$\psi\in C_c^\infty(\disk)$ such that
+$$
+ B(z)=\int_{\disk}\psi(t)e^{-i\Real(tz)}\,dA(t)=z+O(|z|^{J+1}).
+$$
+Indeed, the coefficient of $z^l\bar z^h$ in the exponential is a nonzero constant
+times $t^l\bar t^h$. The monomials with $l+h\le J$ are linearly independent on
+every disk. Taking the conjugate monomials times a nonnegative bump positive on a
+smaller disk gives an invertible Gram matrix for prescribing the moments.
+H\"older's inequality in time gives a local $M_p$ bound for $B(\Psi)$.
+
+Choose an integer $L>k+3$, then $J>L$ with $(J+1)\beta>L$. On either side of
+the graph every derivative of order $h\le L$ of $\Psi$ is $O(|w|^{\beta-h})$.
+This follows by factoring out $u_\beta$ in \eqref{eq:puiseux} and differentiating
+the analytic function of $(x,\sigma,u_{1/e})$ on a smaller patch. In the chain rule
+for $B(\Psi)-\Psi$, a derivative of order $s$ of $B(z)-z$ is
+$O(|z|^{J+1-s})$, and the $s$ differentiated factors of $\Psi$ have product
+$O(|w|^{s\beta-h})$. Thus all derivatives up to order $L$ extend by zero at the
+graph, with bounds $O(|w|^{(J+1)\beta-h})$. The difference is locally $C^L$,
+so \eqref{eq:smooth} after a smaller cutoff proves $\Psi\in M_p$ locally.
+
+\subsection{Division in the normal Fourier variable}
+
+For $\gamma>0$ nonintegral and $\chi_0\in C_c^\infty(\R)$ equal to one near zero,
+the one-dimensional Fourier transform satisfies
+\begin{equation}\label{eq:tail}
+ \widehat{\chi_0u_\gamma}(\lambda)=
+ \begin{cases}
+ c_\gamma\lambda^{-1-\gamma}+O_M(\lambda^{-M}),&\lambda\to+\infty,\\
+ O_M(|\lambda|^{-M}),&\lambda\to-\infty,
+ \end{cases}
+\end{equation}
+where
+$$
+ c_\gamma=\Gamma(1+\gamma)e^{-i\pi(1+\gamma)/2}(1-e^{2\pi i\gamma})\ne0 .
+$$
+To check this, multiply the two half-line terms by $e^{-\varepsilon|w|}$.
+Their transforms sum to
+$$
+ \Gamma(1+\gamma)
+ \left((\varepsilon+i\lambda)^{-1-\gamma}
+       +e^{i\pi\gamma}(\varepsilon-i\lambda)^{-1-\gamma}\right).
+$$
+As $\varepsilon\downarrow0$ the limit is distributional and smooth off zero,
+with cancellation on the negative half-line. The discarded term
+$(1-\chi_0)u_\gamma$ has integrable derivatives of every sufficiently high order,
+giving arbitrary decay away from zero at infinity. For integral $\gamma\ge0$
+the cutoff power is smooth.
+
+Take $\chi_1(x)$ equal to one near $x_*$ and supported in a sufficiently small
+patch. Choose $\chi_0$ with support so small that
+$M_0=\chi_1(x)\chi_0(w)\Psi$ is an $M_p$ multiplier. Fourier transform only in the
+original affine coordinate $\sigma$. For every $J\ge0$, as $\lambda\to+\infty$,
+\begin{equation}\label{eq:expansion}
+ e^{i\lambda H(x)}\mathcal F_\sigma M_0(x,\lambda)
+ =\chi_1(x)\lambda^{-1-\beta}
+ \left(\sum_{h=0}^J d_h(x)\lambda^{-h/e}
+       +O(\lambda^{-(J+1)/e})\right),
+\end{equation}
+where $d_0(x)=c_\beta A_{j_0}(x,H(x),0)$ stays away from zero. At the negative
+end only the remainder occurs, with $|\lambda|$ in place of $\lambda$. The bounds
+hold after any fixed number of $x$ derivatives of the expression on the left.
+
+Indeed, Taylor expand $A_j(x,H(x)+w,0)$ in $w$ and use
+$w^l u_\gamma=u_{\gamma+l}$. Equivalently, substitute $w=Z^e$ in the analytic
+series and truncate in $Z$. On $|w|\sim h$ the remainder of order
+$\Lambda=\beta+(J+1)/e$ has $s$th normal derivative $O(h^{\Lambda-s})$, also
+after fixed tangential derivatives with $w$ held fixed. On each dyadic layer
+integration by parts gives a bound $C_M h^{1+\Lambda}(1+|\lambda|h)^{-M}$.
+Summing separately above and below $h=|\lambda|^{-1}$ with $M>1+\Lambda$ gives
+$O(|\lambda|^{-1-\Lambda})$. Formula \eqref{eq:tail} gives the remaining terms
+in \eqref{eq:expansion}.
+
+For $\alpha>0$ let $J_\alpha$ act on symbols by multiplication by
+$\kappa(\lambda)|\lambda|^{-\alpha}$ on the $\mathcal F_\sigma$ side, where the
+smooth cutoff $\kappa$ vanishes on $|\lambda|\le1$ and equals one on
+$|\lambda|\ge2$. Set $J_0=I$. The convolution kernel along $\sigma$ for a dyadic
+piece $|\lambda|\sim2^l$ has $L^1$ norm $O_\alpha(2^{-l\alpha})$ by rescaling
+and \eqref{eq:smooth}. Summing gives an integrable kernel. Since translation of
+a symbol in $\sigma$ preserves the multiplier norm, averaging these translations
+against the kernel preserves boundedness on $M_p$.
+
+On a neighborhood of $\supp\chi_1$ choose
+$$
+ b_0=c_\beta/d_0,\quad b_j=-d_0^{-1}\sum_{i=0}^{j-1}b_i d_{j-i}
+ \quad (1\le j\le J)
+$$
+and extend them smoothly with compact support. The expression
+\begin{equation}\label{eq:division}
+ \sum_{j=0}^J b_j(x)J_{j/e}M_0-\chi_1(x)\chi_0(w)u_\beta(w)
+\end{equation}
+has partial Fourier transform $O(|\lambda|^{-1-\beta-(J+1)/e})$ at both ends,
+since the recursion cancels all the terms up to $J$. Each $x$ derivative costs
+at most one power of $|\lambda|$ from the factor $e^{-i\lambda H(x)}$.
+At bounded $\lambda$ the derivatives exist by differentiating the integral with
+$w$ fixed, using integrability at $w=0$. Choose $J$ so that
+$\beta+(J+1)/e>L$. The partial Fourier inversion for \eqref{eq:division} and
+all derivatives through order $L$ converges absolutely. Thus \eqref{eq:division}
+is locally $C^L$. Its first term is a multiplier, so a further cutoff proves (ii).
+The substitution $w=\sigma-H(x)$ was used inside a one-dimensional integral only.
+
+\subsection{Extension from the real graph}
+
+Assume (ii). For any nonintegral $\gamma>\beta$ apply
+$(c_\gamma/c_\beta)J_{\gamma-\beta}$ to $\chi_1\chi_0u_\beta$ with sufficiently
+small cutoffs. Formula \eqref{eq:tail} shows that the result differs from
+$\chi_1\chi_0u_\gamma$ by a locally smooth function. Indeed the partial Fourier
+transform of the difference decays to every order at both ends, even after any
+fixed number of $x$ derivatives. It suffices, therefore, to extend a given power
+$u_\gamma$ for which the local multiplier bound is known.
+
+Choose an integer $L>\gamma+k+5$ and a smaller cutoff $\varphi(x)$ equal to one
+near $x_*$. The symbol
+$$
+ m_\gamma(x,\sigma)=\varphi(x)
+ \frac{u_\gamma(\sigma-H(x))}{(\sigma-H(x)+i)^L}
+$$
+belongs to $M_p$ on the whole space. Near the graph this follows by localization.
+Away from it the remaining symbol and its derivatives are integrable, since $x$
+is confined to a compact set and the decay in $\sigma$ is at least
+$(1+|\sigma|)^{\gamma-L}$. Integration by parts gives an integrable inverse
+transform. The function $z^\gamma/(z+i)^L$ is bounded and holomorphic in the
+upper half-plane, continuous to the boundary and vanishing at infinity. Apply
+the Poisson formula to its real and imaginary parts at $z=\Delta$. Set
+$$
+ A_0=\frac{a\cdot v}{\eta(v)},\quad B_0=\frac{b_1\cdot v}{\eta(v)} .
+$$
+Changing the boundary variable to $w+s\eta(v)$ gives, on $\Gamma$,
+\begin{equation}\label{eq:poisson}
+ \varphi(x)\frac{\Delta^\gamma}{(\Delta+i)^L}
+ =\int_\R\frac{B_0}{\pi((s-A_0)^2+B_0^2)}
+ m_\gamma(x,\sigma+s\eta(v))\,ds .
+\end{equation}
+The last factor is an affine shear of a multiplier with additional passive
+variables, so its norm is independent of $s$.
+
+For the Poisson weight insert a smooth local cutoff in $(x,\sigma,v)$ and an
+angular cutoff in $v/|v|$ equal to one on the closed cone directions.
+By compactness and \eqref{eq:defining}, on a slightly enlarged support we have
+$\eta(v)\gtrsim |v|$, $B_0\gtrsim1$ and $|A_0|+|B_0|\lesssim1$.
+Expand the localized weight in a Fourier series in $(x,\sigma)$ on a fixed box,
+with support away from its boundary. Its coefficients $p_{\nu,s}(v)$ satisfy
+$$
+ |\partial_v^\alpha p_{\nu,s}(v)|
+ \lesssim_{\alpha,M}(1+|\nu|)^{-M}|v|^{-|\alpha|}(1+s^2)^{-1}.
+$$
+Indeed all fixed derivatives of the rational weight in $A_0,B_0$ retain the
+decay $(1+s^2)^{-1}$ on this parameter set. Differentiating the ratios or the
+angular cutoff costs at most $|v|^{-1}$ per derivative, and integration by parts
+in the box gives the decay in $\nu$. The Mikhlin multiplier theorem in $\R^b$,
+using $|\alpha|\le\lfloor b/2\rfloor+1$, bounds each coefficient. The exponentials
+act by translations. Multiplication by a cutoff inside the box and summation
+with $M>k+1$ give a multiplier norm $O((1+s^2)^{-1})$ for the localized weight.
+Minkowski's inequality in \eqref{eq:poisson}, followed by multiplication by
+the localized factor $(\Delta+i)^L$ and the cone projection, gives the desired
+bound for $\one_\Gamma\Delta^\gamma$.
+
+Finally truncate \eqref{eq:puiseux} before an index $J$ with $J/e>2L_0$,
+where $2L_0>k+1+b$. Its tail has the form
+$\Delta^{J/e}B(x,\sigma,v,\Delta^{1/e})$ with $B$ analytic.
+Extend the two powers by smooth angular cutoffs in the \emph{$\Delta$-plane},
+equal to one near the closed upper semicircle and supported away from the negative
+imaginary axis. For each power of order $\alpha$ the extended function has
+derivatives of order $h$ bounded by $C_h|\Delta|^{\alpha-h}$ off zero.
+It follows by the product and chain rules that derivatives of the extended tail
+through order $2L_0$ are $O(|\Delta|^{J/e-h})$ and extend continuously by zero.
+This choice of angular variable keeps the bounds valid when $|v|\ll|w|$.
+Use \eqref{eq:smooth} on the tail and the preceding extension on the finitely
+many lower powers. This proves $\one_\Gamma\Phi\in M_p$ locally. Exponentiation
+now proves (i) and completes the proof of Theorem~\ref{thm:trace}.
+
+\section{Thin layers and critical powers}\label{sec:layers}
+
+\subsection{Graphs of constant Hessian rank}
+
+Let $H$ be smooth on a slightly larger patch in $\R^k$ and let $H''$ have constant
+rank $r$ there. Uniform smoothness of a family $B_\rho$ below means that the
+supports lie in a fixed compact box in the indicated independent variables and all
+fixed derivative bounds are uniform in $0<\rho\le1$. The $x$ support lies inside
+the patch. For $r\ge1$ set
+$$
+ p_0=2+\frac4r,\quad
+ a_r(p)=\max\left\{\frac r2\left(\frac12-\frac1p\right),d_r(p)\right\}.
+$$
+
+\begin{proposition}\label{prop:layer}
+If $r\ge1$, then for every $\epsilon>0$,
+\begin{equation}\label{eq:layer}
+ \left\|B_\rho\left(x,\sigma,\frac{\sigma-H(x)}{\rho}\right)\right\|_{M_p}
+ \lesssim_\epsilon\rho^{-a_r(p)-\epsilon}.
+\end{equation}
+For $r=0$ the norm is bounded uniformly in $\rho$.
+\end{proposition}
+
+\begin{proof}
+When $r=0$, $H$ is affine on each small patch, so affine rescaling in the normal
+variable gives the result by \eqref{eq:smooth}. Assume $r\ge1$ and $p\ge p_0$.
+
+We use the $\ell^p(L^p)$ decoupling inequality for hypersurfaces of nonzero
+Gaussian curvature due to Bourgain and Demeter \cite{BD}. In dimension $r+1$
+and at thickness $K^{-2}$, the inequality for a compact nondegenerate quadratic
+graph reads
+\begin{equation}\label{eq:bd}
+ \left\|\sum_\nu f_\nu\right\|_p
+ \le C_\eta K^{2d_r(p)+\eta}
+ \left(\sum_\nu\|f_\nu\|_p^p\right)^{1/p},\quad \eta>0 .
+\end{equation}
+Here the Fourier supports are in plates of tangential width $O(K^{-1})$ and
+normal thickness $O(K^{-2})$ with centers separated at scale $K^{-1}$.
+To see the exponent, substitute $\delta=K^{-2}$ into
+$\delta^{(r+1)/p-r/2-\eta/2}$. Any signature is allowed. When the Hessians
+and their inverses are uniformly bounded, a bounded linear change with bounded
+inverse reduces the forms to a finite list of diagonal forms with signs.
+Fixed enlargements are handled by using a fixed multiple of $\delta$.
+In the formulation with rectangular restrictions of the sum, each rectangle
+meets boundedly many supports and conversely. Rectangular projections have
+uniform norms by the half-space bound. Taking the $\ell^p$ sum after the
+triangle inequality on each rectangle therefore gives \eqref{eq:bd} for
+the pieces above.
+
+After an orthogonal change and a finite localization, write $x=(u,z)$ with
+$u\in\R^r$ and $H_{uu}$ invertible. Let $q=H_u(u,z)$ and solve for $u=u(q,z)$
+on a slightly larger product box. This change labels the frequency sets. To
+obtain an affine rescaling on each set consider
+$$
+ F(q,z)=H(u(q,z),z)-q\cdot u(q,z).
+$$
+We have $F_q=-u$, $F_z=H_z$ and
+$$
+ F_{zz}=H_{zz}-H_{zu}H_{uu}^{-1}H_{uz}=0
+$$
+by the rank hypothesis and the Schur complement. Thus for fixed $q$ both $F$
+and $u$ are affine in $z$, even when the null space of $H''$ varies with $q$.
+
+Fix a large integer $K$. Partition $z$ smoothly once into boxes of diameter
+$O(K^{-2})$ and translate the center of a box to zero. Start with $q$ cubes of
+width $\theta_0=K^{-2}$. If $\sqrt\rho\ge\theta_0$, \eqref{eq:smooth} suffices
+with a constant depending on $K$. Otherwise subdivide the $q$ cubes into $K^r$
+children at each step down to width $\theta_J=\theta_0K^{-J}$ chosen so that
+$\sqrt\rho\le\theta_J<K\sqrt\rho$. Use a smooth partition with bounded overlap
+at the last level only, obtained by translations and dilations of fixed bump
+functions. Assign each last cube to its unique ancestors in the grid, using its
+center. For a Schwartz input the output attached to each parent is the sum of
+all the corresponding last outputs. In particular its support in frequency is
+contained in $|q-q_0|\lesssim\theta$ for its center $q_0$ and width $\theta$.
+The numbers of initial $q$ and $z$ boxes depend only on $K$ and the fixed patch.
+
+For a nonterminal parent set
+$$
+ U=\frac{u-u(q_0,z)}{\theta},\quad
+ S=\frac{\sigma-q_0\cdot u-F(q_0,z)}{\theta^2}.
+$$
+Together with $z$ these give invertible affine coordinates. On the support
+$|U|\lesssim1$ by the inverse function theorem. Taylor expansion in $u$ gives
+$$
+ S=\frac12 U^{\mathsf T}H_{uu}(u(q_0,0),0)U+
+ O(\theta+|z|+\rho/\theta^2).
+$$
+Each error is $O(K^{-2})$ since $\theta\le K^{-2}$, $|z|\lesssim K^{-2}$ and
+$\theta\ge K\sqrt\rho$. For a child with center $q_c$,
+$$
+ U=\partial_q u(q_0,0)\frac{q_c-q_0}{\theta}+O(K^{-1}+\theta+|z|).
+$$
+In fact, the first error comes from the child width, the second from the
+quadratic Taylor remainder in $q$, and the last from moving $z$ to zero.
+The displayed centers are separated by $\gtrsim K^{-1}$ since
+$\partial_q u=(H_{uu})^{-1}$ is uniformly invertible. Projection onto $(U,S)$
+therefore places the children in the plates of \eqref{eq:bd}. On fixing the
+physical coordinate dual to $z$, the partial Fourier supports are contained in
+these projections, as follows by inverse transformation in $z$. Apply
+\eqref{eq:bd} and integrate the $p$th power in that physical coordinate. The
+affine Jacobian is common to both sides. This bounds the parent by the
+$\ell^p(L^p)$ norm of its children times $C_\eta K^{2d_r(p)+\eta}$, with no
+further subdivision of $z$.
+
+Choose $\eta$ smaller than $\epsilon$ and $K$ so large that $C_\eta\le K^\eta$.
+Only the fixed patch, the model bounds and the overlap constants enter $C_\eta$.
+After $J$ steps the factor is bounded by
+$$
+ K^{J(2d_r(p)+2\eta)}
+ \le \rho^{-d_r(p)-\eta},
+$$
+since $K^J=\theta_0/\theta_J\le\rho^{-1/2}$ and $d_r(p)\ge0$.
+The finite initial decomposition costs a further constant depending on $K$.
+
+For a terminal cube repeat the affine rescaling at its center $q_c$ and write
+$\theta=\theta_J$, $u_c=u(q_c,z)$. The exact formulas
+$$
+\begin{aligned}
+ \frac{\sigma-H(u,z)}{\rho}
+ &=\frac{\theta^2}{\rho}
+ \left(S-\int_0^1(1-s)U^{\mathsf T}H_{uu}(u_c+s\theta U,z)U\,ds\right),\\
+ \frac{q-q_c}{\theta}
+ &=\int_0^1 H_{uu}(u_c+s\theta U,z)U\,ds
+\end{aligned}
+$$
+give bounded derivatives of all fixed orders, including $z$ derivatives,
+on a fixed box in the new variables. Here $\theta^2/\rho\le K^2$, and the
+support stays in such a box by the first formula and $\theta^2\ge\rho$.
+Thus each terminal symbol has inverse kernel with $L^1$ norm $O_K(1)$ by
+\eqref{eq:smooth}. The map from the input to the family of terminal outputs is
+bounded from $L^\infty$ to $\ell^\infty(L^\infty)$ by this kernel bound, and
+from $L^2$ to $\ell^2(L^2)$ by Plancherel and bounded overlap. Interpolation
+on the product with counting measure gives the required
+$L^p\to\ell^p(L^p)$ bound. Combining with the iteration proves
+\eqref{eq:layer} for $p\ge p_0$.
+
+For $2\le p<p_0$, interpolate the entire multiplier at $p_0$ with its uniform
+$L^2$ bound. The interpolated exponent before the arbitrarily small loss is
+$$
+ \frac{1/2-1/p}{1/2-1/p_0}d_r(p_0)
+ =\frac r2\left(\frac12-\frac1p\right),
+$$
+as required.
+\end{proof}
+
+There is a weaker bound which will also be useful. Taking terminal width
+$\sqrt\rho$ directly gives $O(\rho^{-r/2})$ pieces with uniformly integrable
+kernels, by the same two integral formulas. Summing the kernel bounds and
+interpolating with the $L^2$ estimate gives
+\begin{equation}\label{eq:crude}
+ \left\|B_\rho\left(x,\sigma,\frac{\sigma-H(x)}{\rho}\right)\right\|_{M_p}
+ \lesssim\rho^{-r(1/2-1/p)}
+\end{equation}
+without decoupling.
+
+\subsection{The real cone in three dimensions}
+
+Write $(T,X,V)$ for real frequencies with $X\in\R^2$ and any number of further
+coordinates $V$. Let $d_+(p)=(1/2-2/p)_+$.
+
+\begin{proposition}\label{prop:cone}
+For uniformly smooth $B_\rho$ supported where $|X|\sim1$ we have
+\begin{equation}\label{eq:cone}
+ \left\|B_\rho\left(T,X,V/\rho,(T-|X|)/\rho\right)\right\|_{M_p}
+ \lesssim_\epsilon\rho^{-d_+(p)-\epsilon}
+ \quad(\epsilon>0).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $\psi(X)$ be a smooth annular cutoff equal to one on the relevant support.
+For $R\ge1$ we first verify
+\begin{equation}\label{eq:wave}
+ \|e^{-is|D|}\psi(D)g\|_{L^p_{s,x}(R\le|s|\le2R)}
+ \lesssim_\epsilon R^{1/p+d_+(p)+\epsilon}\|g\|_p.
+\end{equation}
+For $p\ge4$, the local smoothing theorem of Guth, Wang and Zhang
+\cite[Theorem~1.2]{GWZ} bounds the $L^p$ norm on $[1,2]\times\R^2$ of a wave
+by the $L^p$ Sobolev norms of its displacement and velocity of orders $\alpha$
+and $\alpha-1$, respectively, whenever $\alpha>1/2-2/p$. Take
+$g_R(x)=(\psi(D)g)(Rx)$ and initial velocity $\pm i|D|g_R$.
+Both norms are $O(R^{\alpha-2/p}\|g\|_p)$ by scaling and the uniform kernel
+bounds for the rescaled Sobolev multipliers on the annulus. Returning to the
+long interval multiplies the spacetime norm by $R^{3/p}$. Both signs together
+give \eqref{eq:wave} with $\alpha=d_+(p)+\epsilon$. For $2\le p<4$, interpolate
+the $p=4$ bound with the $R^{1/2}$ bound at $p=2$ from Plancherel.
+
+Expand $B_\rho(T,X,W,u)$ in a Fourier series in $(T,X,W)$ in a fixed large box.
+The coefficients $a_\nu(u)$ have common compact support, and each fixed derivative
+is $O_M((1+|\nu|)^{-M})$ for every $M$ by integration by parts. Restore smooth
+box cutoffs, using $\psi$ in $X$. After $W=V/\rho$ the exponential factors are
+translations on the physical side and the cutoff in $V/\rho$ is uniformly bounded
+by dilation. It remains to bound $\psi(X)a((T-|X|)/\rho)$ with constants controlled
+by finitely many seminorms of $a$.
+
+Writing $Y$ for the coordinate dual to $T$, Fourier inversion in the scalar
+argument gives the operator
+$$
+ \frac{\rho}{2\pi}\int_\R \widehat a(\rho s)
+ e^{-is|D_x|}\psi(D_x) f(Y+s,x)\,ds .
+$$
+The part $|s|\le1$ costs $O(\rho)$ by \eqref{eq:smooth}. On a dyadic shell
+$R\le |s|\le2R$, H\"older in $s$ costs $O(R^{1-1/p})$ in addition to
+$C_M\rho(1+\rho R)^{-M}$. For the remaining $p$th power integral change
+$Y$ to $Y'=Y+s$ and use Tonelli and \eqref{eq:wave} at each $Y'$. Thus the
+cost of the shell is at most
+$$
+ C_M\rho(1+\rho R)^{-M}R^{1+d_+(p)+\epsilon}.
+$$
+For $M>1+d_+(p)+\epsilon$ summation on both sides of $R=\rho^{-1}$ gives
+\eqref{eq:cone}. The coefficient decay permits absolute summation in $\nu$.
+\end{proof}
+
+\subsection{Consequences for fractional powers}
+
+\begin{corollary}\label{cor:numeric}
+Suppose \eqref{eq:defining} and \eqref{eq:puiseux} hold with constant Hessian
+rank $r>0$ for $H$. The local spacetime estimate requires $\beta>d_r(p)$ and
+holds if $\beta>a_r(p)$. It holds at every finite $p\ge2$ exactly when
+$\beta\ge r/2$. If $p\ge p_0$ or $\beta\ge r/(2(r+2))$, the precise condition
+is $\beta>d_r(p)$. In particular, if $\beta<r/2$ in this range the condition is
+$$
+ p<\frac{2(r+1)}{r-2\beta}.
+$$
+When $r=0$ all the estimates hold. On a patch carried by a real invertible
+linear transformation to $T=|X|$ in $\R^3$, away from its vertex, the exact
+criterion for every $\beta$ as in \eqref{eq:puiseux} is $\beta>1/2-2/p$.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{thm:trace} and Lemma~\ref{lem:profile} give necessity by restricting
+$w_+^\beta$ to a nondegenerate block. For sufficiency partition each one-sided
+power into smooth dyadic layers $|w|\sim\rho$. Factoring out $\rho^\beta$
+leaves symbols of the form in \eqref{eq:layer}. Choose $\epsilon$ smaller than
+$\beta-a_r(p)$, so the norms are summable. The same reasoning applies to the
+rank zero bound, and multiplication by a smooth unit of fixed sign merely
+interchanges sides or multiplies by a smooth factor. In the cone case the
+defining functions differ by such a unit, by Taylor expansion in $T-|X|$
+and regularity of the graph. Proposition~\ref{prop:cone} now gives the upper
+bound since $\beta>0$.
+
+The two terms in $a_r$ agree at $p_0$ with value $r/(2(r+2))$.
+For $p<p_0$ both are strictly smaller than this value, and above $p_0$
+the larger is $d_r$. At $p=p_0$ the equality $\beta=d_r(p_0)$ is excluded
+by necessity. Finally \eqref{eq:crude} already suffices for all finite $p$ when
+$\beta\ge r/2$, and letting $p\to\infty$ in the necessary condition gives
+the converse.
+\end{proof}
+
+\section{Polynomial covers and global selections}\label{sec:covers}
+
+\subsection{Elimination and the normalized fiber}
+
+Let $k\ge2$, let $\zeta=(\zeta_0,\ldots,\zeta_k)$, and take polynomials
+$q,F\in\mathbb Q[u]$ of degrees $D,f$ with $0<kf<D$. On $\zeta_0\ne0$ set
+\begin{equation}\label{eq:product}
+ s=\frac{\zeta_1\cdots\zeta_k}{\zeta_0^k},\quad
+ \mathcal P(\tau,\zeta)=\prod_{q(u)=s}(\tau-\zeta_0F(u)),
+\end{equation}
+counting multiplicities. Our choice of $q$ will determine the cycles of the cover,
+while the orders of $F-F(j)$ will determine the fractional powers in the selected
+roots.
+
+\begin{lemma}\label{lem:eliminate}
+The product \eqref{eq:product} extends to a monic homogeneous polynomial over
+$\mathbb Q$ of total degree $D$. It is irreducible over $\C$ if either $D$ is prime
+or there is $R\in\C$ such that the monic greatest common divisor satisfies
+\begin{equation}\label{eq:gcd}
+ \gcd(q(X)-q(R), F(X)-F(R))=X-R .
+\end{equation}
+Under either condition the normalization over $\zeta_0\cdots\zeta_{k-1}\ne0$
+has coordinates $(u,\zeta_0,\ldots,\zeta_{k-1})$ with $s=q(u)$.
+\end{lemma}
+
+\begin{proof}
+Symmetric polynomials in the roots of $q(u)-s$ give the coefficient of
+$\tau^{D-j}$ in the form $\zeta_0^j A_j(s)$, with $A_j\in\mathbb Q[s]$.
+The leading term of $q$ dominates for large $|u|$, giving
+$|u|\lesssim(1+|s|)^{1/D}$. Hence $|A_j(s)|\lesssim(1+|s|)^{jf/D}$.
+For each monomial $s^h$ occurring with $j>0$, we have $kh\le kjf/D<j$.
+The corresponding term is a multiple of
+$\tau^{D-j}\zeta_0^{j-kh}(\zeta_1\cdots\zeta_k)^h$, homogeneous of degree $D$.
+In particular every root satisfies $|\tau|\lesssim|\zeta|$, by the monic
+polynomial bound on the unit sphere and homogeneity.
+
+Solving for $\zeta_k$ gives
+$K=\C(\zeta)=\C(s,\zeta_0,\ldots,\zeta_{k-1})$ with algebraically independent
+generators. The polynomial $q(U)-s$ is irreducible in $\C[U,s]$, being linear
+in $s$ with constant leading coefficient. By Gauss's lemma and purely
+transcendental extension, $[K(u):K]=D$. We must check that $F(u)$ still
+generates this field. In the prime case $F(u)\notin K$, since otherwise
+$F(X)-F(u)$ would give a polynomial over $K$ of degree $f<D$ vanishing at $u$.
+The tower formula gives the conclusion.
+
+For \eqref{eq:gcd} let $G$ be the monic greatest common divisor of
+$q(X)-q(u)$ and $F(X)-F(u)$ in $\C(u)[X]$. Divide the two polynomials by
+their constant leading coefficients. Each monic factor has coefficients integral
+over $\C[u]$, since its roots are integral. As $\C[u]$ is integrally closed,
+$G$ and the monic quotients have coefficients in $\C[u]$. Specializing at $u=R$
+preserves divisibility and the degree of $G$. Thus $\deg_X G\le1$, and $X-u$
+already divides both polynomials. The minimal polynomial of $u$ over
+$\C(q(u),F(u))$ divides both, so it has degree one. Adjoining the remaining
+independent parameters gives $K(F(u))=K(u)$.
+
+In both cases $\zeta_0F(u)$ has degree $D$ over $K$. Its monic equation
+\eqref{eq:product} is therefore minimal, and Gauss's lemma gives irreducibility
+in $\C[\tau,\zeta]$. On the indicated open set the graph $q(u)=s$ is finite
+over the base and smooth, since $\zeta_k$ is determined by the other coordinates
+and $u$. Its coordinate ring is normal and has the required fraction field.
+It is therefore the integral closure of the base ring there.
+\end{proof}
+
+The hypersurface
+$$
+ \mathcal B_1=\{\zeta_1\cdots\zeta_k=\zeta_0^k\}
+$$
+is irreducible, since its equation is linear in $\zeta_k$ with relatively prime
+coefficients. It is nonlinear because $k>1$. Suppose
+$q(u)-1=(u-j)^e U(u)$ with $U(j)\ne0$. Choose an analytic root of the unit
+and write $w=(u-j)U(u)^{1/e}$. The inverse $u_j(w)$ is analytic near $w=0$,
+and $w^e=s-1$. Consequently a loop around $\mathcal B_1$ at a general point
+gives a cycle of length $e$. If $F(u)-F(j)$ vanishes to order $b$ and
+$e\nmid b$, the first nonintegral exponent of $\zeta_0F(u_j(w))$ in $s-1$
+is $b/e$. Its reduced denominator can be smaller than $e$.
+
+\subsection{A degree bound for prescribed cycles}\label{sec:count}
+
+\begin{lemma}\label{lem:count}
+Suppose a homogeneous monic irreducible equation of temporal degree $D'$ has a
+selection satisfying $\HHol$. Let $e_1,\ldots,e_J\ge2$ be the indices of distinct
+points in the normalized fiber over a general point of a single nonlinear
+irreducible branch component. Then
+\begin{equation}\label{eq:count}
+ D'\ge1+\sum_{j=1}^J e_j.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\pi$ denote the normalization map to the base. It is finite by finiteness
+of normalization for affine varieties over $\C$. The root coordinate is integral
+by monicity, and off the discriminant the original model is already smooth and
+unramified. The branch component is a cone, since the homogeneous dilation action
+lifts to the normalization and preserves each of the finitely many components.
+
+Choose a general smooth point of the component away from the other discriminant
+components. We may also avoid the cutting hyperplanes. Indeed, if $\Real L=0$
+on a complex open piece of its smooth locus, with $L$ complex linear and nonzero,
+holomorphicity makes $L$ constant there. Irreducibility extends this identity to
+the component, and conicity forces the constant to be zero. A hypersurface
+contained in $L=0$ would then equal that hyperplane. Thus each real hyperplane
+meets the smooth locus in a relatively closed set with empty interior.
+
+For completeness, normality gives regularity in codimension one on the source.
+Discard the images of its singular locus, the singular loci and intersections of
+the reduced inverse image divisors, and the exceptional loci of their maps to
+the component. The last maps are finite and generically separable in characteristic
+zero, hence locally invertible at general smooth points. All discarded loci have
+proper image in the component. In base coordinates $(z,y)$ with component
+$z=0$, use the pullback of $y$ for the tangential coordinates upstairs. The
+pullback of $z$ equals a transverse parameter to the power $e$ times a holomorphic
+unit. Absorb a local $e$th root of this unit in the parameter. This gives
+$(w,y)\mapsto(w^e,y)$ near each point of the fiber. Finiteness allows the
+neighborhoods to be chosen disjoint over a small transverse disk. On its
+punctured part the distinct roots are in bijection with the points of the cover,
+so the cycles are disjoint. The entire disk lies in one chamber, where the
+holomorphic root supplied by $\HHol$ returns to itself on going around the loop.
+This contributes a fixed point in addition to the prescribed cycles.
+\end{proof}
+
+The order relevant to the trace has an intrinsic expression in these coordinates.
+For a generator $\iota$ acting by $w\mapsto e^{2\pi i/e}w$, write the root
+coordinate as $\tau=\sum_{b\ge0}c_b(y)w^b$. At a general point,
+$$
+ \frac{\ord_{w=0}(\tau-\iota^*\tau)}{e}
+ =\min\{b/e:e\nmid b,\ c_b\not\equiv0\},
+$$
+with the empty minimum interpreted as infinity. This follows by comparing the
+series term by term. Changing the generator preserves the set of nonzero factors
+$1-e^{2\pi ib/e}$, and a change of reduced equation multiplies a transverse
+parameter by a unit. Applying the numerical criterion still requires a nonzero
+leading coefficient on the real patch in question.
+
+If a homogeneous real graph projects to a Zariski dense subset of the smooth
+locus of a complex projective hypersurface $Z$ and has constant Hessian rank
+$r$ on the general rank locus, then $r=\dim_\C Z^\vee$ for the projective dual.
+In fact the Gauss map on the graph is $[x:H(x)]\mapsto[-\nabla H(x):1]$.
+The radial direction is already in the Hessian kernel. The rank on the real
+graph equals the rank of its complexification by the minor criterion.
+Density identifies the general rank, which in characteristic zero equals the
+dimension of the closure of the image. Under these assumptions and those of
+Corollary~\ref{cor:numeric}, with the leading order attained on the patch, the
+criterion for all finite $p$ reads
+$2\ord_{w=0}(\tau-\iota^*\tau)\ge e\dim_\C Z^\vee$.
+
+\subsection{A reference selection on all chambers}
+
+We need a single-valued inverse of $q$ on each of several sectors. When a ray
+contains several critical values, it matters that the same branch passes through
+all of them.
+
+\begin{lemma}\label{lem:reference}
+In \eqref{eq:product} suppose all nonzero finite critical values of $q$ are real.
+Assume in addition that each of the positive and negative open rays carries an
+analytic inverse branch of $q$ which is simple along the entire ray. Write
+$\theta=f/D$ and suppose the local degrees $a$ above zero satisfy $1/a\ge\theta$.
+Then $\mathcal P$ has a selection $\Phi_0$ satisfying $\HHol$ such that
+$\chi\Phi_0\in M_p$ for every $\chi\in C_c^\infty(\C^{k+1})$ and every finite
+$p\ge2$. The local degree condition is needed only at points approached by the
+branches used in the proof.
+\end{lemma}
+
+\begin{proof}
+Cut each coordinate plane by finitely many real lines through zero into narrow
+sectors. On each product chamber the continuous argument
+$\sum_{i=1}^k\arg\zeta_i-k\arg\zeta_0$ varies by less than $\pi$ with room to
+spare. Enclose its closed range, with a positive margin, in a sector $W\subset\C^*$
+of opening less than $\pi$ whose boundary avoids the nonzero critical values.
+It can meet at most one real ray. If it contains critical values, take the inverse
+germ given on that ray. Otherwise choose any inverse germ in $W$.
+
+After removal of the critical values, $q$ gives a finite covering over the
+punctured sector. The chosen germ has trivial monodromy there. Indeed, in
+logarithmic coordinates the sector is a strip with punctures on a horizontal
+line. From a base point on that line to one side of the punctures, take paths
+along the line, bypassing intervening punctures by small semicircles on the
+same side. Loops following these paths, circling one puncture and returning
+generate the fundamental group, as seen by cutting from every puncture to
+the opposite edge of the strip. The simple branch on the ray continues across
+each bypass and around each small circle, so every generator fixes its germ.
+It follows by path lifting that we have a single-valued inverse $u(s)$, which
+extends at the critical values by the given simple germs. Its graph over the
+punctured sector is a connected component of the semialgebraic covering and
+hence semialgebraic. Adding the limits by closure within $W$ preserves this
+property. The assertions about components and closure here are the usual
+finiteness and projection properties of semialgebraic sets \cite[Chapter~2]{BCR}.
+
+Write $H(s)=F(u(s))$. As $s\to0$ in the sector, the inverse tends to one point
+above zero. Indeed all roots lie in disjoint small disks about the finitely many
+preimages of zero when $|s|$ is small, and a continuous branch on a connected
+small sector stays in one disk. Denote the limiting value of $H$ by $H_0$.
+The local coordinate at a point of index $a$ gives
+$H(s)-H_0=O(|s|^{1/a})$. At infinity the root bound from Lemma~\ref{lem:eliminate}
+gives $H(s)=O(|s|^\theta)$. Including the intervening compact region in a
+slightly smaller sector, we obtain
+$$
+ |H(s)-H_0|\lesssim |s|^\theta.
+$$
+The extra hypothesis on the rays cannot be deduced from reality of the critical
+values. For instance $q(u)=1+u^3$ has no simple point over $1$.
+
+On this chamber take $\Phi_0=\zeta_0 H(s)$. To estimate it on a fixed ball,
+decompose smoothly into $|\zeta_i|\sim d_i$ for dyadic $d_i$ bounded above
+and set $\zeta_i=d_i Z_i$. By the angular margin each normalized patch admits
+complex neighborhoods of a fixed radius on which the coordinates stay away
+from zero and $s$ stays in the sector of the preceding estimate. This holds
+uniformly in the $d_i$, since the positive dilation factors leave the arguments
+unchanged. Cauchy's estimates in the $Z_i$ give for every fixed $L$
+\begin{equation}\label{eq:dyadic}
+ \|\zeta_0(H(s)-H_0)\|_{C^L_Z}
+ \lesssim_L d_0^{1-k\theta}\prod_{i=1}^k d_i^\theta .
+\end{equation}
+Insert the ball cutoff, slightly enlarged smooth angular cutoffs and the radial
+partitions. Their rescaled derivatives are uniformly bounded. By
+\eqref{eq:smooth} and affine invariance the inverse kernels are summable in
+$L^1$, since $\theta>0$ and $1-k\theta>0$. Now add back the localized linear
+term $\zeta_0H_0$ once and apply the chamber projection. Summing over finitely
+many chambers proves the multiplier assertion. The construction is semialgebraic,
+holomorphic on each chamber and positively homogeneous. Coordinate zeros
+and cutting planes have measure zero.
+\end{proof}
+
+\subsection{Changing the branch in a common cone}
+
+Write $\zeta=x+iy$. Given marked points over $s=1$ as in
+Lemma~\ref{lem:eliminate}, take the cone $C_\kappa$ defined by
+\begin{equation}\label{eq:common}
+ x_0>0,\quad |x_i-x_0|<\kappa x_0,\quad
+ 0<y_i<\kappa x_0\ (1\le i\le k),\quad -\kappa x_0<y_0<0 .
+\end{equation}
+Set
+$$
+ H_*(x)=\frac{x_0^k}{x_1\cdots x_{k-1}},\quad
+ \Delta=\zeta_k-H_*(\zeta),\quad s-1=\Delta/H_*(\zeta),
+$$
+where $H_*$ depends only on the first $k$ coordinates. On the annulus all real
+coordinates of points in the closed cone are bounded away from zero for small
+$\kappa$. There $\partial_0H_*>0$ and $\partial_iH_*<0$ for $1\le i<k$,
+with magnitudes bounded below. Hence
+$$
+ \Imag\Delta=y_k-\sum_{i=0}^{k-1}\partial_iH_*(x)y_i+O(|y|^2)
+ \gtrsim |y|
+$$
+for small $\kappa$. The signs alone suffice for this lower bound on a slightly
+enlarged real patch with $|y|$ small. We can therefore use
+\eqref{eq:defining} with $v=y$, $\eta(y)=-y_0+\sum_{i=1}^k y_i$ and the
+corresponding open orthant. The coefficients in that equation follow by
+integrating the derivatives in $y$ along a segment from zero.
+
+For each marked point $j$ of index $e_j$ use the inverse $u_j$ from
+Section~\ref{sec:covers} to set
+\begin{equation}\label{eq:change}
+ \Phi_j=\zeta_0 F\left(u_j\left(\Delta^{1/e_j}
+ H_*(\zeta)^{-1/e_j}\right)\right)
+ \quad\text{on }C_\kappa ,
+\end{equation}
+and take $\Phi_0$ elsewhere. Use the upper half-plane power of $\Delta$ and
+the unit power near the positive real axis for $H_*$. The argument of $u_j$
+is invariant under positive dilations and uniformly small for small $\kappa$,
+so the same inverse germ works throughout the cone. These choices are
+semialgebraic. In particular, each local inverse of the algebraic coordinate
+$w=(u-j)U(u)^{1/e_j}$ can be isolated on small disks by choosing one sector
+for the root of the nonvanishing unit. Its graph and the graph with the
+coordinates interchanged are semialgebraic. Adding the planes in
+\eqref{eq:common} gives $\HHol$. By choosing $\kappa$ after the reference
+sectors, all the sectors of $s$ used by chambers meeting the cone contain
+the positive ray, since their angular ranges have a fixed margin. Thus the
+reference uses the simple germ at $1$ there.
+
+Suppose $F-F(j)$ has order $b_j$ with $e_j\nmid b_j$. Expansion in the inverse
+coordinate gives \eqref{eq:puiseux} with $\beta_j=b_j/e_j$ and nonzero leading
+coefficient, since $\zeta_0$, the unit factor and $u_j'(0)$ do not vanish.
+For upper estimates one first uses the orthant on the enlarged real patch,
+then projects back to $C_\kappa$. Off $\Delta=0$ the chosen power extends
+smoothly near each point of the closed cone on the annulus. Compactness and
+Lemma~\ref{lem:reference} finish the localization. For necessity take
+$x_i=2/\sqrt{k+1}$ for all $i$ and $y=0$. This point lies in the interior
+of the region $b_*(\zeta/2)=1$. Nearby, all the real inequalities and all the
+upper bounds on $|y_i|$ hold with room to spare. The full orthant in a small
+neighborhood is therefore accessible from within the cone.
+
+The Hessian block in $x_1,\ldots,x_{k-1}$ is
+$$
+ H_*(x)\left(\frac{1+\delta_{il}}{x_i x_l}\right)_{1\le i,l<k},
+$$
+which is positive definite as a positive diagonal matrix plus a nonnegative
+rank-one matrix, times $H_*(x)>0$. Homogeneity gives a radial null direction,
+so the rank is $r=k-1$. When $k=2$ the change
+$$
+ T=(x_1+x_2)/2,\quad X=((x_1-x_2)/2,x_0)
+$$
+gives $x_1x_2-x_0^2=T^2-|X|^2$ and $x_2-H_*(x)=(T-|X|)(T+|X|)/x_1$.
+We may thus use the full cone criterion of Corollary~\ref{cor:numeric}.
+
+\section{Realization of the prescribed exponents}\label{sec:realize}
+
+\subsection{Double ramification in variable dimension}
+
+We prove Theorem~\ref{thm:list}(i). Set $2/\infty=0$ and take $k$ even and so
+large that all $k(1-2/P_j)$ are even integers at least four. An adequately large
+even multiple of their rational denominators suffices. Define
+$$
+ n=k+1,\quad \ell_j=k(1-2/P_j)-1,\quad
+ F(u)=\int_0^u\prod_{j=1}^J(v-j)^{\ell_j-1}\,dv .
+$$
+Each $\ell_j$ is odd and belongs to $[3,k-1]$. The polynomial $F$ has rational
+coefficients, is strictly increasing on $\R$ since its derivative is nonnegative
+with only isolated zeros, and has degree $f=1+\sum_j(\ell_j-1)$. Choose an odd
+prime $D>\max(2J,kf)$, let $R=D-J$, and set
+\begin{equation}\label{eq:double}
+ Q(u)=\prod_{j=1}^J(u-j)^2\prod_{l=J+1}^R(u-l),\quad
+ q(u)=1+(2^D+1)Q(u).
+\end{equation}
+The degree is $D$, and Lemma~\ref{lem:eliminate} applies by primality.
+
+The zeros of $q'$ include $1,\ldots,J$ and a point in each gap between consecutive
+distinct zeros of $Q$, by Rolle's theorem. These $J+R-1=D-1$ points exhaust the
+zeros and are simple. In each gap with $Q<0$, the midpoint is at distance at
+least $1/2$ from every integral zero of $Q$. Thus $Q\le-2^{-D}$ there and
+$q<0$ at the unique minimum in the gap. In each gap with $Q>0$ the value of
+$q$ is greater than one throughout. At a marked point $q=1$. It follows that
+all finite critical values are real and zero is a regular value.
+
+The last gap is negative for $Q$, so the strictly increasing branch of $q$ to
+the right of its last minimum gives a simple inverse along the entire positive
+ray. Since $D$ is odd and the leading coefficient is positive, $q$ increases
+from $-\infty$ to $1$ on $(-\infty,1)$ with no critical point there. This gives
+the negative ray. Lemma~\ref{lem:reference} now produces $\Phi_0$.
+
+At $u=j$ the order of $q-1$ is two and that of $F-F(j)$ is exactly $\ell_j$.
+Use \eqref{eq:change} simultaneously for all $j$. The real rank is $r=k-1$
+and $\beta_j=\ell_j/2\ge3/2>r/(2(r+2))$. By Corollary~\ref{cor:numeric} the
+exact inequality is
+$$
+ \frac{\ell_j}{2}>\frac{k-1}{2}-\frac{k}{p}
+ \quad\Longleftrightarrow\quad p<P_j .
+$$
+When $P_j=\infty$ the power equals $r/2$ and the point is still ramified.
+For example $P_1=6$, $P_2=\infty$ permit $k=6$, $\ell_1=3$, $\ell_2=5$,
+$f=7$ and $D=43$.
+
+\subsection{Prescribed cycles in three complex variables}
+
+For Theorem~\ref{thm:list}(ii) take $k=2$ and
+\begin{equation}\label{eq:cycles}
+\begin{aligned}
+ D&=1+\sum_{j=1}^J e_j,\quad
+ F(u)=\int_0^u\prod_{j=1}^J(v-j)^{b_j-1}\,dv,\\
+ q(u)&=1+(2^D+1)(u-R)\prod_{j=1}^J(u-j)^{e_j}.
+\end{aligned}
+\end{equation}
+Choose an integer $R>J$ so large that $F(R)\ne F(j)$ for all $j$. This is
+possible since $F$ is nonconstant. We have
+$$
+ 2f=2+2\sum_j b_j-2J\le\sum_j e_j<D .
+$$
+The point $R$ is simple over $1$, and the separation of its $F$ value gives
+\eqref{eq:gcd}. Thus the product \eqref{eq:product} is irreducible even when
+$D$ is composite.
+
+The zeros of $q'$ at $j$ have multiplicities $e_j-1$. The $J$ gaps between
+successive members of $1,\ldots,J,R$ each contain a critical point, and
+$\sum_j(e_j-1)+J=D-1$ forces all these latter points to be simple with no
+further zeros. The midpoint argument of \eqref{eq:double} remains valid,
+since $R$ is integral and each gap has length at least one. Every gap with
+$q-1<0$ has a strictly negative minimum. Thus zero is regular and the last
+increasing branch supplies the positive ray. For odd $D$ the leftmost branch
+again supplies the negative ray.
+
+For even $D$ the two exterior intervals have $q>1$. The only real zeros are
+two in each gap with $q-1<0$. There are at most $2J$ real zeros, whereas
+$D\ge2J+2$ since $D$ is even. Start with a nonreal zero and continue the inverse
+toward negative values of $s$. While simple, it cannot first become real,
+since it would then coincide with its conjugate branch, contradicting local
+uniqueness. Any possible collision above a negative critical value is at a
+real simple minimum. Approaching that value from the right, both local roots
+near the minimum are real, by strict monotonicity on its two sides. A nonreal
+branch cannot approach this pair. Roots remain bounded over finite intervals,
+and near a given value the disjoint neighborhoods of its preimages separate
+the possible limits. Hence the branch extends simply across each of the
+finitely many critical values, as required for Lemma~\ref{lem:reference}.
+
+At the marked points the orders are exactly $e_j,b_j$. Formula \eqref{eq:change}
+and the rank-one cone criterion give
+$$
+ \frac{b_j}{e_j}>\frac12-\frac2p.
+$$
+Solving the inequality gives \eqref{eq:range}, including every finite $p$ if
+$2b_j=e_j$. Lemma~\ref{lem:count} proves minimality under the stated hypotheses.
+For rational $P_j>4$ and for infinity take $\beta_j=1/2-2/P_j$ and let all $e_j$
+equal a common even denominator, with $b_j=e_j\beta_j$. The positivity of these
+powers explains why we increased the dimension to reach endpoints at or below
+four. This finishes the proof of Theorem~\ref{thm:list}.
+
+\subsection{Five models for the endpoints six, twelve and infinity}\label{sec:models}
+
+We give the polynomials in the form \eqref{eq:product} with $k=2$. First set
+$$
+ F(u)=\frac{u^4}{4}-\frac{8u^3}{3}+\frac{21u^2}{2}-18u .
+$$
+Since $F'=(u-2)(u-3)^2$, the leading nonconstant terms at $1,2,3$ are
+$-4(u-1)$, $(u-2)^2/2$ and $(u-3)^3/3$, respectively. Define
+$$
+\begin{aligned}
+ Q_{23}(u)&=\prod_{j=1}^3(u-j)^6\prod_{l=4}^8(u-l),\\
+ Q_{19}(u)&=(u-4)\prod_{j=1}^3(u-j)^6,\\
+ Q_{12}(u)&=(u-4)(u-1)^6(u-2)^3(u-3)^2 .
+\end{aligned}
+$$
+Use $q_D=1+(2^D+1)Q_D$, with this $F$ in the first two cases and $F(u)=u$
+in the third. In all three cases $2f<D$. The first two degrees are prime.
+For $D=19$ one may also check \eqref{eq:gcd} at $R=4$ using the four values
+$-119/12,-34/3,-45/4,-32/3$ of $F$ at $1,2,3,4$. For $D=12$ generation
+follows directly from $F(u)=u$.
+
+In each case Rolle's theorem and the multiplicities account for the entire
+degree of $q_D'$ as in \eqref{eq:cycles}. Every negative gap of $Q_D$ contains
+two simple zeros of $q_D$ by the midpoint test. For $D=23$ these gaps are
+$(1,2),(2,3),(3,4),(5,6),(7,8)$. For $D=19$ they are $(1,2),(2,3),(3,4)$,
+and for $D=12$ they are $(2,3),(3,4)$. The odd cases have one additional zero
+to the left, giving respectively $11,7,4$ real zeros. Zero is regular in each
+case. The last increasing inverse and the leftmost inverse for odd $D$, or a
+nonreal inverse for even $D$ as above, fulfill Lemma~\ref{lem:reference}.
+All three models give powers $1/6,1/3,1/2$ at $1,2,3$.
+
+For smaller coefficients use marked points $-1,0,1$ and $R=2$. Now choose
+$$
+\begin{aligned}
+ q_{19}&=1+4(u-2)(u^3-u)^6,& F_{19}&=3u^4-8u^3+6u^2,\\
+ q_{12}&=1+4(u-2)(u+1)^6u^3(u-1)^2,& F_{12}&=u .
+\end{aligned}
+$$
+In the degree twelve case the monic equation is obtained by dividing
+$$
+ \zeta_0^{12}+4(\tau-2\zeta_0)(\tau+\zeta_0)^6\tau^3(\tau-\zeta_0)^2
+ -\zeta_1\zeta_2\zeta_0^{10}
+$$
+by four. We have $F_{19}'=12u(u-1)^2$, and the values at $-1,0,1,2$ are
+$17,0,1,8$. Thus \eqref{eq:gcd} holds for both models. With $h=u-j$, the
+first nonzero terms follow by evaluating the remaining factors at $j$ in
+$q_D-1$ and integrating the leading term of $F_D'$.
+\begin{center}
+\begin{tabular}{rrrrcc}
+\toprule
+$D$ & $j$ & $q_D-1$ & $F_D-F_D(j)$ & $\beta$ & Upper endpoint\\
+\midrule
+19 & $-1$ & $-768h^6$ & $-48h$ & $1/6$ & $6$\\
+19 & $0$  & $-8h^6$ & $6h^2$ & $1/3$ & $12$\\
+19 & $1$  & $-256h^6$ & $4h^3$ & $1/2$ & $\infty$\\
+\midrule
+12 & $-1$ & $48h^6$ & $h$ & $1/6$ & $6$\\
+12 & $0$ & $-8h^3$ & $h$ & $1/3$ & $12$\\
+12 & $1$ & $-256h^2$ & $h$ & $1/2$ & $\infty$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here the midpoint argument requires modification. On $[-1,1]$ the extrema
+of $u^3-u$ give $|u^3-u|\le2/(3\sqrt3)$, hence
+$$
+ q_{19}\ge1-12(2/(3\sqrt3))^6>0,\quad
+ q_{19}(3/2)=-11259553/131072 .
+$$
+The derivative count is unchanged, so the real zeros consist of one to the left
+of $-1$ and two in $(1,2)$. For the even model $q_{12}\ge1$ on $u<0$ and $u>2$,
+whereas
+$$
+ q_{12}(1/2)=-1163/1024,\quad q_{12}(3/2)=-420851/1024 .
+$$
+Thus there are two zeros in each of $(0,1)$ and $(1,2)$. All critical points
+are real and none lies over zero. In both cases the last minimum is strictly
+negative, and every negative critical value occurs at a simple minimum.
+The same inverses on the two rays as for the larger coefficients are therefore
+available. The cone criterion proves all the indicated ranges, with failure at
+each finite endpoint.
+
+Both degree nineteen models attain \eqref{eq:count} for three distinct cycles
+of length six. For a second comparison, still require $\HHol$ for at least
+one selection and three distinct ramified points on the same nonlinear
+component, but require only that the finite endpoints come from the visible
+rank-one formula $\beta>1/2-2/p$ with $\beta=b/e$ at the corresponding points.
+The two finite endpoints force $1/6$ and $1/3$, requiring indices at least
+six and three. The third ramified point requires index at least two. Thus
+$D'\ge1+6+3+2=12$, attained by both degree twelve models. If the selection
+with infinite endpoint may use an unramified point, this last count need
+not apply.
+
+\subsection{The quartic and a family of low degree}\label{sec:low}
+
+For integers $m\ge2$ and $1\le\ell\le m/2$ set
+\begin{equation}\label{eq:low}
+\begin{aligned}
+ c&=\frac{m^m}{(m+1)^{m+1}},\quad q(u)=c+u^m(u-1),\quad
+ s=\frac{\zeta_0\zeta_2}{\zeta_1^2},\\
+ P_m(\tau,\zeta)&=\prod_{q(u)=s}(\tau-\zeta_1u^\ell),\quad
+ \mu=\ell/m .
+\end{aligned}
+\end{equation}
+We have permuted coordinates in \eqref{eq:product}. Since $2\ell<m+1$, the
+same coefficient estimate gives a homogeneous monic polynomial. If two conjugates
+give the same $\ell$th power, they are $u$ and $\omega u$ with $\omega^\ell=1$.
+Equating their $q$ values gives
+$$
+ (\omega^{m+1}-1)u=\omega^m-1 .
+$$
+Since $u$ is transcendental over $\C$, both coefficients vanish and the consecutive
+exponents force $\omega=1$. Thus $u^\ell$ generates the full extension of degree
+$m+1$, proving irreducibility. For $m=3,\ell=1$, clearing $\zeta_1$ in
+$q(\tau/\zeta_1)=s$ gives \eqref{eq:quartic}.
+
+We have $q'=u^{m-1}((m+1)u-m)$. Over $c$ there is a point of index $m$ at
+zero and a simple point at one. The only multiple point over zero is
+$m/(m+1)$, of index two. Thus $c$ is the only nonzero critical value, and the
+simple germ through one extends in both directions along the positive ray.
+On the negative ray there are no critical values, so any inverse continues.
+Since $\ell/(m+1)<1/2$, Lemma~\ref{lem:reference} applies, with summable factor
+$d_0^\theta d_2^\theta d_1^{1-2\theta}$, $\theta=\ell/(m+1)$.
+
+Over $\zeta_1\zeta_2\ne0$ the normalization has coordinates $(u,\zeta_1,\zeta_2)$.
+A loop about $\zeta_0\zeta_2=c\zeta_1^2$ gives an $m$-cycle and a fixed point.
+In particular the root field is not Galois. Indeed, for a Galois root field its
+automorphisms preserve the integral closure and act as deck transformations
+over the discriminant complement. The cover there is connected by irreducibility,
+and a deck transformation fixing one point is the identity by uniqueness of path
+lifting. The $m+1$ automorphisms would therefore act transitively and commute
+with monodromy. A monodromy permutation fixing one point would fix all points.
+
+For the selection over the multiple point take the cone with $x_1>0$,
+$$
+ |x_0-cx_1|,\ |x_2-x_1|<\kappa x_1,\quad
+ 0<y_0,\ -y_1,\ y_2<\kappa x_1 ,
+$$
+where each inequality is imposed on each listed quantity. In $\Imag s$ the
+linear term in $y$ is
+$$
+ \frac{x_2y_0+x_0y_2}{x_1^2}-\frac{2x_0x_2y_1}{x_1^3}.
+$$
+After normalizing $x_1=1$ it controls $|y|$, and the error is $O_m(|y|^2)$.
+Choose $\kappa$ small enough that $\Imag s>0$. Let $U(w)=wB(w)$ be the
+analytic inverse of $u\mapsto u(1-u)^{1/m}$ at zero with $B(0)=1$.
+On the cone select
+\begin{equation}\label{eq:germ}
+ \Phi_1=\zeta_1G(s),\quad
+ G(s)=(c-s)^\mu B((c-s)^{1/m})^\ell,\quad -\pi<\arg(c-s)<0 .
+\end{equation}
+This is a root since $u^m(1-u)=c-s$, and the inverse is defined for small
+$\kappa$. Outside use the reference root. The dilation and semialgebraicity
+arguments for \eqref{eq:change} apply to this inverse as well.
+
+To check \eqref{eq:defining} take $\Delta=\zeta_0-c\zeta_1^2/\zeta_2$.
+The imaginary part has linear term
+$y_0-2cx_1 y_1/x_2+cx_1^2 y_2/x_2^2$, again positive and controlling the
+size of $y$ after normalization. In $c-s=-(\zeta_2/\zeta_1^2)\Delta$
+the factor $\zeta_2/\zeta_1^2$ is near the positive ray and the minus sign
+contributes the lower half-plane factor $e^{-i\pi\mu}$ in the leading power.
+The coordinates
+$$
+ T=(x_0+x_2)/2,\quad X=((x_0-x_2)/2,\sqrt c\,x_1)
+$$
+give $T^2-|X|^2=x_0x_2-cx_1^2$. As in \eqref{eq:common}, use a slightly
+larger patch with only the signs of $y$ restricted, then project onto the cone.
+The real point $(cr,r,r)$ with $r=2/\sqrt{2+c^2}$ is accessible and has norm
+two. Corollary~\ref{cor:numeric} gives the precise condition
+\begin{equation}\label{eq:lowrange}
+ \mu>1/2-2/p .
+\end{equation}
+
+One can also see the failure at equality directly on a two-dimensional slice.
+Fix $x_1=r$, $y=\delta(1,-1,1)$ and restrict near $(x_0,x_2)=(cr,r)$.
+After $\delta\downarrow0$ the first term is
+$r(v_+^\mu+e^{-i\pi\mu}(-v)_+^\mu)$ with $v=c-x_0x_2/r^2$.
+Average the exponential against a real radial bump of mass one centered at
+$t_0=(\sin(\pi\mu)-i\cos(\pi\mu))/2$ with support in $\disk$. Its first moment
+is $t_0$, and $\Real(t_0e^{-i\pi\mu})=0$. Subtracting one leaves
+$$
+ -\frac{ir}{2}\sin(\pi\mu)v_+^\mu+O(|v|^{\mu+\min(\mu,1/m)}),
+$$
+by expanding \eqref{eq:germ} and the exponential. This local multiplier is
+necessary by Lemma~\ref{lem:slices} and H\"older in time. Since
+$v=(x_2/r^2)(cr^2/x_2-x_0)$ and $(cr^2/x_2)''=2cr^2/x_2^3>0$,
+Lemma~\ref{lem:profile} gives the strict inequality in \eqref{eq:lowrange}.
+
+For odd $m\ge3$ take $\ell=(m-1)/2$. Then $\mu=1/2-1/(2m)$ and
+\eqref{eq:lowrange} is precisely $p<4m$. Even the elementary estimate
+\eqref{eq:crude} gives $p<2m$ by dyadic summation. To pass to $n>3$ add
+passive complex variables. Irreducibility is preserved under polynomial
+extension. On the active frequencies insert a smooth ball cutoff equal to one
+on the projection of the full annulus. On dyadic shells of small radius $R$
+in this ball rescale to unit size. The local multiplier bound for the root on
+the unit annulus and homogeneity give a bound $O(R)$ for the localized
+exponential minus one at $|t|\le1$. The sum converges and we restore the
+constant once. Finitely many larger shells have uniform bounds by the same
+power series. Lift by Fubini and multiply by the full cutoff. For the lower
+bound one may fix the passive frequencies at zero by Lemma~\ref{lem:slices},
+since the phase is independent of them. Choosing $4m$ above the largest member
+of any finite test list proves Corollary~\ref{cor:odd}.
+
+\subsection{A single test in a class of bounded degree}
+
+We specify the class used in the next result. In $\C^3$ consider monic homogeneous
+equations of temporal degree at most $D$ and selections satisfying $\HHol$.
+Assume the closed annulus $1\le|\zeta|\le4$ has a finite cover by patches with a
+finite polyhedral subdivision on each. On each piece either all local spacetime
+estimates hold, or the selection has the form
+\eqref{eq:defining}--\eqref{eq:puiseux} with $H''$ of constant rank one,
+possibly after enlarging the piece for the upper estimate. In the latter case
+require that the index $e$ be a cycle length at a general point of a nonlinear
+irreducible branch component and $\beta=b/e$ with $b$ a positive integer.
+For each such piece with $2b<e$, require that a point with this leading term
+and a full one-sided neighborhood as in Theorem~\ref{thm:trace} be accessible
+in the region where $b_*(\zeta/2)$ is identically one near the point.
+The chamber projections must isolate these neighborhoods. In the reducible case
+we count the cycles on the distinct roots, taking the normalizations of the
+irreducible factors separately. These conditions exclude orders read solely
+from composite loops at intersections of branch components.
+
+\begin{proposition}\label{prop:test}
+Let $D\ge4$ and let $m_0$ be the largest odd integer at most $D-1$.
+In the class above the least $p$ for which $\FA_p^*$ implies
+$\FA_{\mathrm{all}}$ for every selection is $4m_0$.
+\end{proposition}
+
+\begin{proof}
+A transverse loop at a general point avoiding the cutting planes fixes one
+root by $\HHol$, as in Lemma~\ref{lem:count}. This applies to the union of the
+distinct roots as well, since after removing repeated factors the discriminant
+is nonzero and we can avoid all its other components. Hence $e\le D-1$.
+If $2b<e$, necessity in Corollary~\ref{cor:numeric} excludes
+$p\ge4e/(e-2b)$. This threshold is at most $4e$ for odd $e$, and at most
+$2e$ for even $e$ since $e-2b\ge2$ then. Both bounds are at most $4m_0$,
+using $D-1\le m_0+1$. Thus $\FA_{4m_0}^*$ forces $2b\ge e$ on every such
+piece. Corollary~\ref{cor:numeric} and the finite partition give all the
+estimates. Conversely the selection \eqref{eq:germ} with $m=m_0$ and
+$\ell=(m_0-1)/2$ belongs to the class by the preceding patch analysis and
+has degree $m_0+1\le D$. It satisfies every smaller test and fails at
+$4m_0$.
+\end{proof}
+
+\section{Cancellation on the faces of a cone}\label{sec:cancel}
+
+\subsection{The equation for a difference of two roots}
+
+We prove Theorem~\ref{thm:cancel}. Keep $m,\ell,c,\mu,q$ from \eqref{eq:low},
+let $d=m+1$ and use $\zeta=(z_0,z_1,z_2,v)\in\C^4$. Define
+$$
+ w_j=z_0+ijv,\quad s_j=w_jz_2/z_1^2\quad(j=1,2)
+$$
+and take
+\begin{equation}\label{eq:difference}
+ P(\tau,\zeta)=\prod_{q(a)=s_1}\prod_{q(b)=s_2}
+       \left(\tau-z_1(a^\ell-b^\ell)\right).
+\end{equation}
+Separate symmetry in the two families of roots gives the coefficient of
+$\tau^{d^2-h}$ as $z_1^h A_h(s_1,s_2)$ with $A_h$ polynomial. The bound
+on roots of $q$ gives
+$$
+ |A_h(s_1,s_2)|\lesssim (1+|s_1|+|s_2|)^{h\ell/d}.
+$$
+Restricting to a ray on which the highest homogeneous part is nonzero shows
+that $\deg A_h\le h\ell/d<h/2$ for $h>0$ and $A_h\ne0$. Thus each monomial
+of degree $l$ in $A_h$ has denominator $z_1^{2l}$ canceled by $z_1^h$.
+As in \eqref{eq:product} this proves monicity and homogeneity.
+
+To prove irreducibility first observe that
+$$
+ v=\frac{(s_2-s_1)z_1^2}{i z_2},\quad
+ z_0=\frac{(2s_1-s_2)z_1^2}{z_2}.
+$$
+Hence $K=\C(s_1,s_2,z_1,z_2)$ is purely transcendental of degree four.
+The polynomial $q(A)-s_1$ is irreducible over $K$, and $q(B)-s_2$ is
+irreducible over $K(a)=\C(a,s_2,z_1,z_2)$ by the linear parameter
+argument in Lemma~\ref{lem:eliminate}. Consequently $[K(a,b):K]=d^2$ and
+all pairs of roots occur under the embeddings. If two pairs give the same
+difference, then
+$$
+ L=a^\ell-\widetilde a^\ell=b^\ell-\widetilde b^\ell
+$$
+is algebraic over both $\C(s_1)$ and $\C(s_2)$. If $L$ were transcendental
+over $\C$, each $s_j$ would be algebraic over $\C(L)$ by algebraic dependence.
+This contradicts independence of $s_1,s_2$, so $L\in\C$. In the splitting
+field over $\C(s_1)$ take an automorphism $\sigma$ sending $a$ to
+$\widetilde a$, possible by irreducibility. If its order is $h$, summing
+$\sigma^j(a^\ell)-\sigma^{j+1}(a^\ell)=L$ over $0\le j<h$ gives $hL=0$.
+Thus $L=0$. The root-of-unity argument following \eqref{eq:low} gives
+$a=\widetilde a$ and $b=\widetilde b$. All $d^2$ values are distinct,
+so the difference generates the whole field. This proves irreducibility of
+\eqref{eq:difference} over $K$ and hence over the complex polynomial ring.
+
+\subsection{The selections and their traces}
+
+Use the reference selection of Section~\ref{sec:low} in each triple
+$(w_j,z_1,z_2)$ and write the two values as $z_1H_j(s_j)$, with the
+understood chamber choices. Set
+$$
+ \Psi_0=z_1(H_1(s_1)-H_2(s_2)).
+$$
+Each projection onto a triple extends to invertible complex linear coordinates
+by adjoining $v$. On a fixed ball insert a larger ball cutoff in each triple,
+apply Lemma~\ref{lem:reference} and lift by Fubini. This gives local
+multiplier bounds for $\Psi_0$ and hence uniform bounds for the exponential.
+The pullbacks of the two arrangements give $\HHol$.
+
+Write $z=x+iy$, $v=\delta+i\eta$. For the second selection take the open cone
+$\mathcal C$ given by
+\begin{equation}\label{eq:cancelcone}
+\begin{aligned}
+ &x_1>0,\quad |x_0-cx_1|<\kappa x_1,\quad |x_2-x_1|<\kappa x_1,\\
+ &0<\delta<\kappa x_1,\quad |\eta|+\sum_{h=0}^2 |y_h|<\kappa\delta .
+\end{aligned}
+\end{equation}
+These inequalities are equivalent to finitely many strict linear inequalities.
+For $j=1,2$ on the closed cone away from zero, $x_1>0$ and
+$$
+ \Imag s_j=\left(j\frac{x_2}{x_1}+O_m(\kappa)\right)\frac{\delta}{x_1},
+ \quad
+ \Real s_j=\frac{x_0x_2}{x_1^2}+O_m(\kappa\delta/x_1).
+$$
+Indeed after dividing the variables by $x_1$, the term $ij\delta$ in $w_j$
+gives the displayed imaginary part and all remaining perturbations of the
+real variables are $O_m(\kappa\delta/x_1)$ in the quotient. Thus $\Imag s_j>0$
+for $\delta>0$. Choose $\kappa$ small enough for both germs in \eqref{eq:germ}
+and set
+$$
+ \Psi=z_1(G(s_1)-G(s_2))\quad\text{in }\mathcal C,\quad
+ \Psi=\Psi_0\quad\text{outside }\mathcal C .
+$$
+As before we have semialgebraicity, homogeneity and $\HHol$. Both selections
+are relatively bounded by monicity.
+
+At every nonzero point of the closed cone with $\delta>0$ the interior
+expression extends holomorphically to a neighborhood. When $\delta=0$, we have
+$y=0$, $\eta=0$ and $s_1=s_2$. Both terms have the same continuous value
+from the same half-plane, even at $x_0x_2=c x_1^2$. Their difference vanishes.
+On the relative interior of each face the nonnegative linear function
+$\delta$ is either strictly positive or identically zero. This proves the
+assertion about traces from inside $\mathcal C$, without imposing any
+agreement with the exterior selection.
+
+\subsection{Upper bounds on the interior}
+
+On our fixed annulus in the cone, $x_1,x_2\sim1$. The estimates above show
+\begin{equation}\label{eq:distance}
+ |c-s_j|\sim |x_0x_2-cx_1^2|+\delta
+ \sim |x_0x_2-cx_1^2|+|y|+|v|.
+\end{equation}
+For the lower comparison first use $\delta\lesssim|\Imag s_j|$, then bound
+the real error by $O_m(\kappa\delta)$. Decompose $z_1G(s_j)$ smoothly on
+$|c-s_j|\sim\rho$ for each $j$. Use the $T,X$ of Section~\ref{sec:low} and
+define
+$$
+ V=(y,\delta,\eta)/\rho,\quad b=(T-|X|)/\rho.
+$$
+They are bounded on the layer since $T+|X|$ is bounded below. The quadratic
+numerator $c z_1^2-(z_0+ijv)z_2$ equals
+$$
+ -(T+|X|)(T-|X|)+\rho L_j(x,V)+\rho^2 Q_j(V).
+$$
+In fact, writing $V=(Y,D,E)$, the cross term is
+$L_j=2icx_1Y_1-ix_0Y_2-(iY_0+ijD-jE)x_2$, and
+$Q_j=-cY_1^2-(iY_0+ijD-jE)iY_2$.
+In the independent variables $(T,X,V,b)$ use
+$$
+ Z_j=\frac{-(T+|X|)b+L_j(x,V)+\rho Q_j(V)}
+ {(x_1+i\rho Y_1)^2},
+$$
+so that $Z_j=(c-s_j)/\rho$ after substitution.
+
+Choose smooth box cutoffs equal to one on the actual layer, keeping $x_1$
+and $|X|$ away from zero. Insert an annular cutoff in $Z_j$ away from zero,
+with an angular factor equal to one on the closed lower semicircle and
+supported away from the positive imaginary axis. These factors permit smooth
+powers on the enlarged patch. After removing $\rho^\mu$, the remaining
+expression contains
+$$
+ (x_1+i\rho Y_1)Z_j^\mu B(\rho^{1/m} Z_j^{1/m})^\ell .
+$$
+It has uniform derivative bounds of every fixed order in the independent
+variables. Indeed the denominator is bounded below, the powers are evaluated
+on a fixed compact subset of the slit plane, and the argument of $B$ remains
+in a compact subdisk of convergence by decreasing $\kappa$ and the upper
+layer size. Any cutoff in the original frequencies becomes smooth in
+$(T,X,\rho V)$ with uniform bounds. Proposition~\ref{prop:cone} now applies
+before projection onto $\mathcal C$. Thus the norm of the projected layer is
+$O_\epsilon(\rho^{\mu-d_+(p)-\epsilon})$. For $\mu>1/2-2/p$ this is summable
+with a positive margin since $\mu>0$. Summing both series, exponentiating the
+localized difference, and using the reference selection in the complement
+prove the uniform upper estimate.
+
+\subsection{A nonzero profile after cancellation}
+
+Assume $\FA_p^*(\Psi)$. Take a nonnegative real bump $\psi\in C_c^\infty(\disk)$
+of mass one with first moment $a=\int t\psi(t)\,dA(t)>0$ real, for instance
+a radial bump centered at a positive real interior point. Define
+$$
+ H(Z)=\int\psi(t)(e^{-i\Real(tZ)}-1)\,dA(t)
+ =-ia\Real Z+O(|Z|^2).
+$$
+By H\"older in time and subtraction of the smooth cutoff,
+$M=b_*(\zeta/2)H(\Psi)$ belongs to $M_p$. With $r=2/\sqrt{2+c^2}$ restrict to
+$$
+ y=0,\quad x_1=r,\quad v=\delta>0,\quad (x_0,x_2)=(x,z).
+$$
+The remaining real coordinates are near $(cr,r)$. Choose a fixed smooth cutoff
+$\chi(x,z)$ supported in a small rectangle there and equal to one near the
+center. All sufficiently small positive $\delta$ place the rectangle in
+$\mathcal C$ and in the region $b_*(\zeta/2)=1$. Let $m_\delta$ be the product
+of $\chi$ with the restriction of $M$. These are parallel restrictions of
+one multiplier as in Lemma~\ref{lem:slices}.
+
+Write $h(z)=cr^2/z$ and take $x=h(z)-\delta u$. The exact identity
+$c-s_j=\delta(z/r^2)(u-ij)$ and $B(0)=1$ give, locally uniformly for bounded
+$u$ and $z$ near $r$,
+\begin{equation}\label{eq:limit}
+\begin{aligned}
+ \delta^{-\mu}m_\delta(h(z)-\delta u,z)
+ &\longrightarrow -ia r(z/r^2)^\mu F(u),\\
+ F(u)&=\Real\left((u-i)^\mu-(u-2i)^\mu\right).
+\end{aligned}
+\end{equation}
+Here we take $z$ so close to $r$ that $\chi=1$ in a neighborhood of the
+graph. On the whole support the scaled symbol is bounded by $C(1+|u|)^\mu$,
+since $|G(s_j)|\lesssim |c-s_j|^\mu$ and $|H(Z)|\lesssim|Z|$. We have
+$F(0)=(1-2^\mu)\cos(\pi\mu/2)\ne0$. Integrating the derivative of the power
+along the segment from $u-i$ to $u-2i$ gives $F(u)=O(|u|^{\mu-1})$ at both
+ends. The profile therefore cannot be a polynomial.
+
+Since $h''(z)=2cr^2/z^3>0$, Lemma~\ref{lem:profile} applies with the graph
+variable $z$, normal variable $x$, and $u$ replaced by $-u$ in
+\eqref{eq:limit}. In particular for $K_\delta=\check m_\delta$ there are fixed
+$0<a_0<b_0$ such that
+$$
+ \|K_\delta\|_{L^{p'}(\{a_0/\delta\le |X|\le b_0/\delta\})}
+ \gtrsim \delta^{\mu-1/2+2/p},
+$$
+where $X$ is dual to $x$. A negative exponent contradicts the individual
+kernel bound. At zero exponent choose $\delta_j=\delta_*L^{-j}$ with
+$L>b_0/a_0$. The shells are disjoint and \eqref{eq:squarekernel} would give
+$J^{1/p'}\lesssim J^{1/2}$ for every $J$. Equality in the exponent requires
+$p>4$, which rules this out. Thus $\mu>1/2-2/p$ is necessary. The finite
+endpoint is $4m/(m-2\ell)$ if $2\ell<m$, while $2\ell=m$ allows every finite
+$p\ge2$. This concludes the proof of Theorem~\ref{thm:cancel}.
+
+\medskip
+\noindent\textbf{AI disclosure.} The author used ChatGPT and Codex to explore proof strategies and assist in
+drafting and checking parts of the mathematical arguments. After reviewing and verifying the arguments in
+the final manuscript, the author takes full responsibility for its contents.
+
+\begin{thebibliography}{99}
+\small
+
+\bibitem{BCR} J.~Bochnak, M.~Coste and M.-F.~Roy, {\it Real algebraic geometry},
+Ergebnisse der Mathematik und ihrer Grenzgebiete (3), 36, Springer-Verlag, Berlin, 1998.
+
+\vspace{-0.3cm}
+\bibitem{BD} J. Bourgain and C. Demeter, Decouplings for curves and hypersurfaces with
+nonzero Gaussian curvature, J. Anal. Math. {\bf 133} (2017), 279--311.
+
+\vspace{-0.3cm}
+
+\bibitem{deLeeuw} K.~de Leeuw, On $L_p$ multipliers, Ann. of Math. (2) {\bf 81}
+(1965), 364--379.
+
+\vspace{-0.3cm}
+\bibitem{DLLfirst} B. Deng, J. Li and Y. Liu, Equivalent algebraic characterizations of local
+smoothing estimates, arXiv: 2612.13529v1.
+
+\vspace{-0.3cm}
+\bibitem{DLL} B. Deng, J. Li and Y. Liu, Equivalent algebraic characterizations of local
+smoothing estimates, arXiv: 2612.13529v2.
+
+\vspace{-0.3cm}
+
+\bibitem{GO} S. Guo and C. Oh, Remarks on Wolff's inequality for hypersurfaces,
+Math. Proc. Cambridge Philos. Soc. {\bf 168} (2020), 249--259.
+
+\vspace{-0.3cm}
+
+\bibitem{GWZ} L. Guth, H. Wang and R. Zhang, A sharp square function estimate for the
+cone in $\R^3$, Ann. of Math. (2) {\bf 192} (2020), 551--581.
+
+\vspace{-0.3cm}
+\bibitem{Hormander} L.~H\"ormander, {\it The analysis of linear partial differential operators I.
+Distribution theory and Fourier analysis}, second edition, Grundlehren der mathematischen
+Wissenschaften, 256, Springer-Verlag, Berlin, 1990.
+\end{thebibliography}
+\end{document}

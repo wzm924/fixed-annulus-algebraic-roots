@@ -1,0 +1,16 @@
+# Prescribed fixed-annulus exponents for complex roots of one irreducible polynomial
+
+> Different root selections of one irreducible homogeneous polynomial can realize prescribed fixed-annulus exponent ranges, even with common ramification indices.
+
+Ziming Wang · Preprint · 22 Dec 2026
+
+## Paper
+
+- [Paper website](https://wzm924.github.io/fixed-annulus-algebraic-roots/)
+- [Full text PDF](https://wzm924.github.io/fixed-annulus-algebraic-roots/main.pdf)
+- [LaTeX source](https://wzm924.github.io/fixed-annulus-algebraic-roots/main.tex)
+- [BibTeX](https://wzm924.github.io/fixed-annulus-algebraic-roots/citation.bib)
+- [Citation file](https://wzm924.github.io/fixed-annulus-algebraic-roots/CITATION.cff)
+- [DOI 10.5281/zenodo.25533260](https://doi.org/10.5281/zenodo.25533260)
+- [Research summary](https://wzm924.github.io/fixed-annulus-algebraic-roots/paper.md)
+- [Repository](https://github.com/wzm924/fixed-annulus-algebraic-roots)
